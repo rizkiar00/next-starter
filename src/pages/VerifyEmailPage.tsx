@@ -1,74 +1,108 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { MailCheck } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { z } from 'zod'
-import { api } from '../lib/api'
-import { ArrowLeft } from 'lucide-react'
+import { Field, InlineError, Input } from '../components/ui/form'
+import { resendVerification, verifyEmail } from '../features/auth/api'
+import { AuthShell } from '../features/auth/components/auth-shell'
+import { getApiErrorMessage } from '../lib/api'
+import { useToast } from '../components/ui/toast'
 
 const schema = z.object({
-  email: z.string().email('Enter a valid email'),
-  code: z.string().min(1, 'Verification code is required'),
+  email: z.string().email('Enter a valid email.'),
+  code: z.string().regex(/^\d{6}$/, 'Code must contain exactly 6 digits.'),
 })
-
-type FormValues = z.infer<typeof schema>
-
+type Values = z.infer<typeof schema>
 export function VerifyEmailPage() {
+  const [params] = useSearchParams()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { showToast } = useToast()
   const [error, setError] = useState('')
-  const [success, setSuccess] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
+  const [cooldown, setCooldown] = useState(0)
+  const [resending, setResending] = useState(false)
   const {
     register,
     handleSubmit,
-    formState: { errors },
-  } = useForm<FormValues>({ resolver: zodResolver(schema) })
-
-  async function onSubmit(values: FormValues) {
-    setIsSubmitting(true)
+    getValues,
+    formState: { errors, isSubmitting },
+  } = useForm<Values>({
+    resolver: zodResolver(schema),
+    defaultValues: { email: params.get('email') || '', code: '' },
+  })
+  useEffect(() => {
+    if (!cooldown) return
+    const timer = window.setInterval(() => setCooldown((value) => Math.max(0, value - 1)), 1000)
+    return () => window.clearInterval(timer)
+  }, [cooldown])
+  async function onSubmit(values: Values) {
     setError('')
-    setSuccess('')
     try {
-      await api.post('/auth/verify-email', values)
-      setSuccess('Email verified. You can now log in.')
-    } catch (err: any) {
-      setError(err?.response?.data?.message || 'Verification failed.')
-    } finally {
-      setIsSubmitting(false)
+      const response = await verifyEmail(values)
+      showToast(response.message || 'Email verified. You can now sign in.')
+      navigate('/login', { replace: true })
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Verification failed.'))
     }
   }
-
+  async function resend() {
+    const email = getValues('email')
+    if (!z.string().email().safeParse(email).success) {
+      setError('Enter a valid email before requesting another code.')
+      return
+    }
+    setResending(true)
+    setError('')
+    try {
+      const response = await resendVerification(email)
+      setCooldown(60)
+      showToast(response.message || 'A new verification code has been requested.')
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Could not resend the code.'))
+    } finally {
+      setResending(false)
+    }
+  }
   return (
-    <div className="min-h-screen bg-slate-950 px-4 py-10 text-slate-100">
-      <div className="mx-auto max-w-xl rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl">
-        <Link to="/login" className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white">
-          <ArrowLeft className="h-4 w-4" />
-          Back to login
+    <AuthShell title="Verify your email" description="Enter the six-digit code sent to your inbox.">
+      {(location.state as { registered?: boolean } | null)?.registered ? (
+        <div className="mb-5 flex gap-3 rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-3 text-sm text-cyan-100">
+          <MailCheck className="h-5 w-5 shrink-0" />
+          Account created. Check your email for the verification code.
+        </div>
+      ) : null}
+      <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
+        <Field label="Email" error={errors.email?.message}>
+          <Input type="email" autoComplete="email" {...register('email')} />
+        </Field>
+        <Field label="Verification code" error={errors.code?.message}>
+          <Input
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={6}
+            placeholder="482193"
+            {...register('code')}
+          />
+        </Field>
+        <InlineError>{error}</InlineError>
+        <button className="btn-primary w-full" disabled={isSubmitting}>
+          {isSubmitting ? 'Verifying…' : 'Verify email'}
+        </button>
+      </form>
+      <div className="mt-5 flex items-center justify-between text-sm">
+        <Link className="link" to="/login">
+          Back to sign in
         </Link>
-
-        <h2 className="text-2xl font-semibold">Verify your email</h2>
-        <p className="mt-2 text-sm text-slate-400">Enter the code sent to your email after registration.</p>
-
-        <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)}>
-          <div>
-            <label className="mb-1 block text-sm text-slate-300">Email</label>
-            <input {...register('email')} className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2" />
-            {errors.email && <p className="mt-1 text-sm text-rose-400">{errors.email.message}</p>}
-          </div>
-          <div>
-            <label className="mb-1 block text-sm text-slate-300">Verification code</label>
-            <input {...register('code')} className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2" />
-            {errors.code && <p className="mt-1 text-sm text-rose-400">{errors.code.message}</p>}
-          </div>
-
-          {error ? <div className="rounded-lg border border-rose-700 bg-rose-950/60 p-3 text-sm text-rose-300">{error}</div> : null}
-          {success ? <div className="rounded-lg border border-emerald-700 bg-emerald-950/60 p-3 text-sm text-emerald-300">{success}</div> : null}
-
-          <button type="submit" disabled={isSubmitting} className="w-full rounded-lg bg-cyan-500 px-4 py-2 font-medium text-slate-950 hover:bg-cyan-400 disabled:opacity-70">
-            {isSubmitting ? 'Verifying...' : 'Verify email'}
-          </button>
-        </form>
+        <button
+          className="link disabled:cursor-not-allowed disabled:text-slate-600"
+          onClick={resend}
+          disabled={resending || cooldown > 0}
+        >
+          {resending ? 'Sending…' : cooldown ? `Resend in ${cooldown}s` : 'Resend code'}
+        </button>
       </div>
-    </div>
+    </AuthShell>
   )
 }

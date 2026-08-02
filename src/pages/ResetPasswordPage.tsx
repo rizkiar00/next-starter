@@ -1,80 +1,76 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { KeyRound } from 'lucide-react'
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { z } from 'zod'
-import { api } from '../lib/api'
-import { ArrowLeft } from 'lucide-react'
+import { Field, InlineError, Input } from '../components/ui/form'
+import { resetPassword } from '../features/auth/api'
+import { AuthShell } from '../features/auth/components/auth-shell'
+import { getApiErrorMessage } from '../lib/api'
+import { useToast } from '../components/ui/toast'
 
 const schema = z.object({
-  email: z.string().email('Enter a valid email'),
-  code: z.string().min(1, 'Reset code is required'),
-  new_password: z.string().min(6, 'New password must be at least 6 characters'),
+  email: z.string().email('Enter a valid email.'),
+  code: z.string().regex(/^\d{6}$/, 'Code must contain exactly 6 digits.'),
+  new_password: z.string().min(8, 'Password must be at least 8 characters.'),
 })
-
-type FormValues = z.infer<typeof schema>
-
+type Values = z.infer<typeof schema>
 export function ResetPasswordPage() {
+  const [params] = useSearchParams()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const { showToast } = useToast()
   const [error, setError] = useState('')
-  const [success, setSuccess] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
   const {
     register,
     handleSubmit,
-    formState: { errors },
-  } = useForm<FormValues>({ resolver: zodResolver(schema) })
-
-  async function onSubmit(values: FormValues) {
-    setIsSubmitting(true)
+    formState: { errors, isSubmitting },
+  } = useForm<Values>({
+    resolver: zodResolver(schema),
+    defaultValues: { email: params.get('email') || '', code: '', new_password: '' },
+  })
+  async function onSubmit(values: Values) {
     setError('')
-    setSuccess('')
     try {
-      await api.post('/auth/reset-password', values)
-      setSuccess('Password reset successfully. You can now sign in with your new password.')
-    } catch (err: any) {
-      setError(err?.response?.data?.message || 'Reset failed.')
-    } finally {
-      setIsSubmitting(false)
+      const response = await resetPassword(values)
+      showToast(response.message || 'Password reset. Sign in with your new password.')
+      navigate('/login', { replace: true })
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Could not reset your password.'))
     }
   }
-
   return (
-    <div className="min-h-screen bg-slate-950 px-4 py-10 text-slate-100">
-      <div className="mx-auto max-w-xl rounded-2xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl">
-        <Link to="/login" className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white">
-          <ArrowLeft className="h-4 w-4" />
-          Back to login
+    <AuthShell
+      title="Reset your password"
+      description="Use the six-digit code from your email and choose a new password."
+    >
+      {(location.state as { requested?: boolean } | null)?.requested ? (
+        <div className="mb-5 flex gap-3 rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-3 text-sm text-cyan-100">
+          <KeyRound className="h-5 w-5 shrink-0" />
+          If the email is registered, a reset code has been sent.
+        </div>
+      ) : null}
+      <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
+        <Field label="Email" error={errors.email?.message}>
+          <Input type="email" {...register('email')} />
+        </Field>
+        <Field label="Reset code" error={errors.code?.message}>
+          <Input inputMode="numeric" maxLength={6} autoComplete="one-time-code" {...register('code')} />
+        </Field>
+        <Field label="New password" error={errors.new_password?.message}>
+          <Input type="password" autoComplete="new-password" {...register('new_password')} />
+        </Field>
+        <InlineError>{error}</InlineError>
+        <button className="btn-primary w-full" disabled={isSubmitting}>
+          {isSubmitting ? 'Resetting…' : 'Reset password'}
+        </button>
+      </form>
+      <p className="mt-6 text-center text-sm">
+        <Link className="link" to="/login">
+          Back to sign in
         </Link>
-
-        <h2 className="text-2xl font-semibold">Reset password</h2>
-        <p className="mt-2 text-sm text-slate-400">Enter the reset code and choose a new password.</p>
-
-        <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)}>
-          <div>
-            <label className="mb-1 block text-sm text-slate-300">Email</label>
-            <input {...register('email')} className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2" />
-            {errors.email && <p className="mt-1 text-sm text-rose-400">{errors.email.message}</p>}
-          </div>
-          <div>
-            <label className="mb-1 block text-sm text-slate-300">Reset code</label>
-            <input {...register('code')} className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2" />
-            {errors.code && <p className="mt-1 text-sm text-rose-400">{errors.code.message}</p>}
-          </div>
-          <div>
-            <label className="mb-1 block text-sm text-slate-300">New password</label>
-            <input type="password" {...register('new_password')} className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2" />
-            {errors.new_password && <p className="mt-1 text-sm text-rose-400">{errors.new_password.message}</p>}
-          </div>
-
-          {error ? <div className="rounded-lg border border-rose-700 bg-rose-950/60 p-3 text-sm text-rose-300">{error}</div> : null}
-          {success ? <div className="rounded-lg border border-emerald-700 bg-emerald-950/60 p-3 text-sm text-emerald-300">{success}</div> : null}
-
-          <button type="submit" disabled={isSubmitting} className="w-full rounded-lg bg-cyan-500 px-4 py-2 font-medium text-slate-950 hover:bg-cyan-400 disabled:opacity-70">
-            {isSubmitting ? 'Resetting...' : 'Reset password'}
-          </button>
-        </form>
-      </div>
-    </div>
+      </p>
+    </AuthShell>
   )
 }

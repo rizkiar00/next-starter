@@ -1,17 +1,11 @@
 import { RouterProvider } from 'react-router-dom'
-import { QueryClientProvider } from '@tanstack/react-query'
+import { AppProviders } from './app/providers'
 import { router } from './app/router'
-import { queryClient } from './lib/query-client'
-import { Providers } from './app/providers'
 
-function App() {
+export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <Providers>
-        <RouterProvider router={router} />
-      </Providers>
-    </QueryClientProvider>
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>
   )
 }
-
-export default App

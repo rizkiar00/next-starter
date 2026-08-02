@@ -1,18 +1,15 @@
-# Stage 1: build the app
 FROM node:20-alpine AS builder
 WORKDIR /app
-COPY package*.json ./
+COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+ARG VITE_API_BASE_URL=https://rizkistarter.com
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 RUN npm run build
 
-# Stage 2: serve with nginx
 FROM nginx:1.27-alpine
-RUN apk add --no-cache gettext
+ENV PORT=8080
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=builder /app/dist /usr/share/nginx/html
-COPY nginx.conf.template /etc/nginx/conf.d/default.conf.template
-COPY entrypoint.sh /usr/local/bin/entrypoint.sh
-RUN chmod +x /usr/local/bin/entrypoint.sh
-ENV PORT=80
-EXPOSE 80
-CMD ["/usr/local/bin/entrypoint.sh"]
+EXPOSE 8080
+CMD ["nginx", "-g", "daemon off;"]

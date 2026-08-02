@@ -1,111 +1,74 @@
-import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { api } from '../lib/api'
-import { clearToken } from '../lib/auth-token'
-import { LayoutDashboard, LogOut, Database, ShieldCheck } from 'lucide-react'
-
-type MeResponse = {
-  id?: number
-  full_name?: string
-  username?: string
-  email?: string
-}
+import { ArrowRight, Database, KeyRound, ShieldCheck, UserRound } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { useCurrentUser } from '../features/auth/hooks'
 
 export function DashboardPage() {
-  const navigate = useNavigate()
-  const [user, setUser] = useState<MeResponse | null>(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    async function loadMe() {
-      try {
-        const response = await api.get('/auth/me')
-        setUser(response.data?.data || response.data)
-      } catch {
-        clearToken()
-        navigate('/login')
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    loadMe()
-  }, [navigate])
-
-  async function handleLogout() {
-    try {
-      await api.post('/auth/logout')
-    } catch {
-      // ignore
-    } finally {
-      clearToken()
-      navigate('/login')
-    }
-  }
-
+  const { data: user } = useCurrentUser()
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <div className="flex min-h-screen flex-col lg:flex-row">
-        <aside className="w-full border-b border-slate-800 bg-slate-900/90 p-5 lg:w-72 lg:border-b-0 lg:border-r">
-          <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-cyan-500/20 p-2 text-cyan-400">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="font-semibold">Rizki Starter</p>
-              <p className="text-sm text-slate-400">Console</p>
-            </div>
-          </div>
-
-          <nav className="mt-8 space-y-2">
-            <Link to="/dashboard" className="flex items-center gap-3 rounded-lg bg-slate-800/70 px-3 py-2 text-sm text-slate-200">
-              <LayoutDashboard className="h-4 w-4" />
-              Dashboard
-            </Link>
-            <Link to="/test-db" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-slate-800 hover:text-white">
-              <Database className="h-4 w-4" />
-              Test DB
-            </Link>
-          </nav>
-        </aside>
-
-        <main className="flex-1 p-6 lg:p-8">
-          <header className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-            <div>
-              <p className="text-sm text-slate-400">Private area</p>
-              <h1 className="text-2xl font-semibold">Dashboard</h1>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="text-right">
-                <p className="text-sm text-slate-400">Signed in as</p>
-                <p className="font-medium">{loading ? 'Loading...' : user?.username || 'User'}</p>
-              </div>
-              <button onClick={handleLogout} className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800">
-                <span className="mr-2 inline-flex items-center gap-2">
-                  <LogOut className="h-4 w-4" />
-                  Logout
-                </span>
-              </button>
-            </div>
-          </header>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
-              <p className="text-sm text-slate-400">Current user</p>
-              <h2 className="mt-2 text-xl font-semibold">{user?.full_name || 'Authenticated user'}</h2>
-              <p className="mt-2 text-sm text-slate-400">{user?.email || 'Email unavailable'}</p>
-            </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
-              <p className="text-sm text-slate-400">Next step</p>
-              <h2 className="mt-2 text-xl font-semibold">Test DB CRUD</h2>
-              <p className="mt-2 text-sm text-slate-400">Manage records and verify your backend endpoints from the console.</p>
-              <Link to="/test-db" className="mt-4 inline-flex rounded-lg bg-cyan-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-cyan-400">
-                Open Test DB
-              </Link>
-            </div>
-          </div>
-        </main>
+    <div className="space-y-6">
+      <section>
+        <p className="eyebrow">Overview</p>
+        <h2 className="mt-1 text-3xl font-semibold tracking-tight text-white">
+          Good to see you, {user?.full_name?.split(' ')[0] || user?.username}.
+        </h2>
+        <p className="mt-2 max-w-2xl text-slate-400">
+          Your authenticated console is ready to exercise the starter API.
+        </p>
+      </section>
+      <div className="grid gap-4 md:grid-cols-3">
+        <Stat icon={UserRound} label="Signed in as" value={user?.username || '—'} />
+        <Stat icon={ShieldCheck} label="Current role" value={user?.role || '—'} />
+        <Stat icon={KeyRound} label="Session" value="Authenticated" />
       </div>
+      <section className="panel overflow-hidden">
+        <div className="grid md:grid-cols-[1fr_280px]">
+          <div className="p-6 sm:p-8">
+            <span className="inline-flex rounded-lg bg-cyan-400/10 p-2 text-cyan-300">
+              <Database className="h-5 w-5" />
+            </span>
+            <h3 className="mt-5 text-xl font-semibold text-white">Test the database workflow</h3>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">
+              Create, update, sort, paginate, and delete Test DB records through the protected API endpoints.
+            </p>
+            <Link to="/test-db" className="btn-primary mt-6 w-fit">
+              Open Test DB <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="border-t border-slate-800 bg-slate-950/40 p-6 md:border-l md:border-t-0">
+            <p className="eyebrow">Current identity</p>
+            <dl className="mt-4 space-y-4 text-sm">
+              <Info label="User ID" value={user?.user_id} mono />
+              <Info label="Email" value={user?.email} />
+              <Info label="Role" value={user?.role} />
+            </dl>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
+function Stat({ icon: Icon, label, value }: { icon: typeof UserRound; label: string; value: string }) {
+  return (
+    <div className="panel p-5">
+      <div className="flex items-center gap-3">
+        <span className="rounded-lg bg-slate-800 p-2 text-cyan-300">
+          <Icon className="h-4 w-4" />
+        </span>
+        <div>
+          <p className="text-xs text-slate-500">{label}</p>
+          <p className="mt-0.5 font-medium text-slate-100">{value}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+function Info({ label, value, mono }: { label: string; value?: string; mono?: boolean }) {
+  return (
+    <div>
+      <dt className="text-slate-500">{label}</dt>
+      <dd className={`mt-1 break-all text-slate-200 ${mono ? 'font-mono text-xs' : ''}`}>
+        {value || 'Not provided'}
+      </dd>
     </div>
   )
 }
