@@ -41,8 +41,8 @@ export function TestDBPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow">Protected resource</p>
-          <h2 className="mt-1 text-3xl font-semibold tracking-tight text-white">Test DB records</h2>
-          <p className="mt-2 text-sm text-slate-400">Manage rows through the backend CRUD endpoints.</p>
+          <h2 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">Test DB records</h2>
+          <p className="mt-2 text-sm text-slate-600">Manage rows through the backend CRUD endpoints.</p>
         </div>
         <div className="flex gap-2">
           <button className="btn-secondary" onClick={() => query.refetch()} disabled={query.isFetching}>
@@ -56,8 +56,8 @@ export function TestDBPage() {
         </div>
       </div>
       <section className="panel overflow-hidden">
-        <div className="flex flex-wrap items-center gap-3 border-b border-slate-800 p-4">
-          <label className="text-sm text-slate-400">
+        <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4">
+          <label className="text-sm text-slate-600">
             Sort by{' '}
             <select
               className="select ml-2"
@@ -70,7 +70,7 @@ export function TestDBPage() {
               <option value="desc_test">Description</option>
             </select>
           </label>
-          <label className="text-sm text-slate-400">
+          <label className="text-sm text-slate-600">
             Direction{' '}
             <select
               className="select ml-2"
@@ -83,7 +83,7 @@ export function TestDBPage() {
               <option value="desc">Descending</option>
             </select>
           </label>
-          <label className="ml-auto text-sm text-slate-400">
+          <label className="ml-auto text-sm text-slate-600">
             Rows{' '}
             <select
               className="select ml-2"
@@ -116,7 +116,7 @@ export function TestDBPage() {
               <tbody>
                 {query.data.items.map((item) => (
                   <tr key={item.test_id}>
-                    <td className="font-mono text-xs text-slate-400">{item.test_id}</td>
+                    <td className="font-mono text-xs text-slate-500">{item.test_id}</td>
                     <td>{item.desc_test || <span className="italic text-slate-600">Empty</span>}</td>
                     <td>
                       <div className="flex justify-end gap-1">
@@ -142,7 +142,7 @@ export function TestDBPage() {
             </table>
           </div>
         )}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 p-4 text-sm text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 p-4 text-sm text-slate-600">
           <p>{meta ? `${meta.total} total record${meta.total === 1 ? '' : 's'}` : '—'}</p>
           <div className="flex items-center gap-3">
             <button
@@ -237,8 +237,8 @@ function ConfirmDelete({
 }) {
   return (
     <Modal title="Delete record?" onClose={onCancel}>
-      <p className="text-sm leading-6 text-slate-400">
-        This will permanently delete <span className="font-mono text-slate-200">{item.test_id}</span>.
+      <p className="text-sm leading-6 text-slate-600">
+        This will permanently delete <span className="font-mono text-slate-800">{item.test_id}</span>.
       </p>
       <div className="mt-6 flex justify-end gap-2">
         <button className="btn-secondary" onClick={onCancel}>
@@ -262,7 +262,7 @@ function Modal({
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-slate-950/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 grid place-items-center bg-slate-900/40 p-4 backdrop-blur-sm"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
@@ -274,7 +274,7 @@ function Modal({
         className="panel w-full max-w-lg p-6 shadow-2xl"
       >
         <div className="mb-5 flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-white">{title}</h3>
+          <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
           <button className="icon-button" onClick={onClose}>
             <X className="h-4 w-4" />
           </button>
@@ -287,7 +287,7 @@ function Modal({
 function State({ message, error }: { message: string; error?: boolean }) {
   return (
     <div
-      className={`m-4 rounded-xl border p-8 text-center text-sm ${error ? 'border-rose-500/20 bg-rose-500/5 text-rose-300' : 'border-slate-800 text-slate-500'}`}
+      className={`m-4 rounded-xl border p-8 text-center text-sm ${error ? 'border-rose-200 bg-rose-50 text-rose-700' : 'border-slate-200 text-slate-500'}`}
     >
       {message}
     </div>
@@ -295,9 +295,9 @@ function State({ message, error }: { message: string; error?: boolean }) {
 }
 function EmptyState({ onCreate }: { onCreate: () => void }) {
   return (
-    <div className="m-4 flex flex-col items-center rounded-xl border border-dashed border-slate-700 p-10 text-center">
-      <Database className="h-7 w-7 text-slate-600" />
-      <p className="mt-3 font-medium text-slate-300">No records yet</p>
+    <div className="m-4 flex flex-col items-center rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-10 text-center">
+      <Database className="h-7 w-7 text-slate-400" />
+      <p className="mt-3 font-medium text-slate-700">No records yet</p>
       <p className="mt-1 text-sm text-slate-500">Create a record to verify the database flow.</p>
       <button className="btn-secondary mt-5" onClick={onCreate}>
         <Plus className="h-4 w-4" />

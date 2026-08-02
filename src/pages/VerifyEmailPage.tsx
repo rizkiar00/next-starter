@@ -68,7 +68,7 @@ export function VerifyEmailPage() {
   return (
     <AuthShell title="Verify your email" description="Enter the six-digit code sent to your inbox.">
       {(location.state as { registered?: boolean } | null)?.registered ? (
-        <div className="mb-5 flex gap-3 rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-3 text-sm text-cyan-100">
+        <div className="mb-5 flex gap-3 rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-cyan-800">
           <MailCheck className="h-5 w-5 shrink-0" />
           Account created. Check your email for the verification code.
         </div>

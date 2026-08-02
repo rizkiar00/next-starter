@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ExternalLink, Github } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -39,7 +39,26 @@ export function LoginPage() {
     }
   }
   return (
-    <AuthShell title="Welcome back" description="Sign in with your Rizki Starter API credentials.">
+    <AuthShell
+      title="Welcome back"
+      description="Sign in to explore and manage the Rizki Starter API from one lightweight console."
+    >
+      <div className="mb-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <p className="text-sm leading-6 text-slate-600">
+          This website is a frontend dashboard for testing authentication flows, checking the current user,
+          and managing Test DB records through the Go backend API.
+        </p>
+        <a
+          className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-cyan-700 transition hover:text-cyan-600"
+          href="https://github.com/rizkiar00/homework-fe"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Github className="h-4 w-4" />
+          Frontend repository
+          <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+      </div>
       <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
         <Field label="Username" error={errors.username?.message}>
           <Input autoComplete="username" placeholder="rizki" {...register('username')} />

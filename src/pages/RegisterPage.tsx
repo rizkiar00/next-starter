@@ -63,7 +63,7 @@ export function RegisterPage() {
           {isSubmitting ? 'Creating account…' : 'Create account'}
         </button>
       </form>
-      <p className="mt-6 text-center text-sm text-slate-400">
+      <p className="mt-6 text-center text-sm text-slate-600">
         Already registered?{' '}
         <Link className="link" to="/login">
           Sign in

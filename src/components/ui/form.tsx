@@ -3,7 +3,7 @@ import { forwardRef, type InputHTMLAttributes, type ReactNode, type TextareaHTML
 export function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-slate-300">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-slate-700">{label}</span>
       {children}
       {error ? <span className="mt-1.5 block text-sm text-rose-400">{error}</span> : null}
     </label>
@@ -26,7 +26,7 @@ export function InlineError({ children }: { children?: ReactNode }) {
   return children ? (
     <div
       role="alert"
-      className="rounded-xl border border-rose-500/25 bg-rose-950/45 px-4 py-3 text-sm text-rose-200"
+      className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
     >
       {children}
     </div>

@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
     font-family:
       Inter,
       ui-sans-serif,
@@ -23,8 +23,8 @@
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
-    @apply bg-slate-950 text-slate-200 antialiased;
-    background-image: radial-gradient(circle at 50% -20%, rgba(34, 211, 238, 0.08), transparent 36rem);
+    @apply bg-slate-100 text-slate-700 antialiased;
+    background-image: radial-gradient(circle at 50% -20%, rgba(34, 211, 238, 0.12), transparent 36rem);
   }
   button,
   input,
@@ -39,25 +39,25 @@
     @apply min-w-full text-left text-sm;
   }
   th {
-    @apply bg-slate-950/60 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500;
+    @apply bg-slate-50 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500;
   }
   td {
-    @apply border-t border-slate-800/80 px-4 py-3.5 text-slate-300;
+    @apply border-t border-slate-200 px-4 py-3.5 text-slate-700;
   }
   tbody tr {
-    @apply transition hover:bg-slate-800/25;
+    @apply transition hover:bg-cyan-50/60;
   }
 }
 
 @layer components {
   .panel {
-    @apply rounded-2xl border border-slate-800/80 bg-slate-900/65 shadow-xl shadow-black/10;
+    @apply rounded-2xl border border-slate-200 bg-white shadow-lg shadow-slate-200/50;
   }
   .input {
-    @apply w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/10;
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/10;
   }
   .select {
-    @apply rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-sm text-slate-200 outline-none focus:border-cyan-400/60;
+    @apply rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-700 outline-none focus:border-cyan-500;
   }
   .btn-primary,
   .btn-secondary,
@@ -65,21 +65,21 @@
     @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-cyan-400 text-slate-950 hover:bg-cyan-300;
+    @apply bg-cyan-600 text-white hover:bg-cyan-500;
   }
   .btn-secondary {
-    @apply border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-600 hover:bg-slate-800 hover:text-white;
+    @apply border border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900;
   }
   .btn-danger {
     @apply bg-rose-500 text-white hover:bg-rose-400;
   }
   .icon-button {
-    @apply inline-grid h-9 w-9 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-30;
+    @apply inline-grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-30;
   }
   .link {
-    @apply font-medium text-cyan-400 transition hover:text-cyan-300;
+    @apply font-medium text-cyan-700 transition hover:text-cyan-600;
   }
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400/80;
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-cyan-700/80;
   }
 }

@@ -46,7 +46,7 @@ export function ResetPasswordPage() {
       description="Use the six-digit code from your email and choose a new password."
     >
       {(location.state as { requested?: boolean } | null)?.requested ? (
-        <div className="mb-5 flex gap-3 rounded-xl border border-cyan-500/20 bg-cyan-500/10 p-3 text-sm text-cyan-100">
+        <div className="mb-5 flex gap-3 rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-cyan-800">
           <KeyRound className="h-5 w-5 shrink-0" />
           If the email is registered, a reset code has been sent.
         </div>
