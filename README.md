@@ -30,14 +30,16 @@ npm run build
 
 ## Docker
 
-The API URL is embedded during the Vite build:
+Copy the example environment file and set the API URL:
 
 ```bash
-docker build --build-arg VITE_API_BASE_URL=https://rizkistarter.com -t rizki-starter-console .
-docker run --rm -p 8080:8080 rizki-starter-console
+cp .env.example .env
+docker compose up --build
 ```
 
-Set `PORT` when the hosting platform requires another listening port. Nginx is configured with SPA fallback and long-lived caching for hashed assets.
+Docker Compose reads `VITE_API_BASE_URL` from `.env` and passes it to the Vite build. Set `PORT` in
+the same file when the host should expose another port. Nginx listens on port 8080 inside the
+container and is configured with SPA fallback and long-lived caching for hashed assets.
 
 ## Structure
 
