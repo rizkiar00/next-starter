@@ -1,5 +1,4 @@
 import axios, { AxiosError } from 'axios'
-import { env } from '../config/env'
 import { clearToken, getToken } from './auth-token'
 
 export type ApiResponse<T> = {
@@ -23,7 +22,7 @@ export type PaginatedApiResponse<T> = ApiResponse<T[]> & { meta: PaginationMeta 
 export type ApiErrorBody = { code?: string; message?: string }
 
 export const api = axios.create({
-  baseURL: env.apiBaseUrl,
+  baseURL: '/api',
   headers: { 'Content-Type': 'application/json' },
   timeout: 15_000,
 })

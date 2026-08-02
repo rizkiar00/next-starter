@@ -1,6 +1,12 @@
 import axios from 'axios'
 import { describe, expect, it } from 'vitest'
-import { getApiErrorMessage } from './api'
+import { api, getApiErrorMessage } from './api'
+
+describe('API client', () => {
+  it('uses the same-origin Nginx proxy prefix', () => {
+    expect(api.defaults.baseURL).toBe('/api')
+  })
+})
 
 describe('getApiErrorMessage', () => {
   it('uses the API error message', () => {

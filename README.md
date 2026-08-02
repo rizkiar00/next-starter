@@ -16,8 +16,8 @@ npm ci
 npm run dev
 ```
 
-`VITE_API_BASE_URL` is required. Set it to the local backend URL in `.env.local`; the application
-will refuse to start or build when it is missing.
+Set `VITE_API_BASE_URL` to the local backend URL in `.env.local`. During development, Vite proxies
+browser requests from `/api/*` to this backend and removes the `/api` prefix.
 
 ## Quality checks
 
@@ -38,9 +38,10 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Docker Compose reads `VITE_API_BASE_URL` from `.env` and passes it to the Vite build. Set `PORT` in
-the same file when the host should expose another port. Nginx listens on port 8080 inside the
-container and is configured with SPA fallback and long-lived caching for hashed assets.
+Docker Compose reads `VITE_API_BASE_URL` from `.env` and supplies it to Nginx when the container
+starts. Nginx proxies `/api/*` to that backend, so the same image can be used in every environment.
+Set `PORT` in the same file when the host should expose another port. Nginx listens on port 8080
+inside the container and is configured with SPA fallback and long-lived caching for hashed assets.
 
 ## Structure
 
