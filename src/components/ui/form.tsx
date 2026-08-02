@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react'
+import { forwardRef, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react'
 
 export function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
   return (
@@ -10,13 +10,17 @@ export function Field({ label, error, children }: { label: string; error?: strin
   )
 }
 
-export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={`input ${props.className || ''}`} />
-}
+export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
+  ({ className, ...props }, ref) => <input ref={ref} {...props} className={`input ${className || ''}`} />,
+)
+Input.displayName = 'Input'
 
-export function Textarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea {...props} className={`input min-h-28 resize-y ${props.className || ''}`} />
-}
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(
+  ({ className, ...props }, ref) => (
+    <textarea ref={ref} {...props} className={`input min-h-28 resize-y ${className || ''}`} />
+  ),
+)
+Textarea.displayName = 'Textarea'
 
 export function InlineError({ children }: { children?: ReactNode }) {
   return children ? (
