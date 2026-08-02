@@ -16,7 +16,8 @@ npm ci
 npm run dev
 ```
 
-The default API URL is `https://rizkistarter.com`. Override `VITE_API_BASE_URL` in `.env.local` when using a local backend.
+`VITE_API_BASE_URL` is required. Set it to the local backend URL in `.env.local`; the application
+will refuse to start or build when it is missing.
 
 ## Quality checks
 
