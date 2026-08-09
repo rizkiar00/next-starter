@@ -1,6 +1,11 @@
 import type { PaginationMeta } from '../../lib/api'
 
-export type TestDBItem = { test_id: string; desc_test: string | null }
+export type TestDBItem = {
+  test_id: string
+  desc_test: string | null
+  created_by?: string | null
+  created_at?: string | null
+}
 export type TestDBPayload = { desc_test: string | null }
 export type TestDBOrderBy = 'test_id' | 'desc_test'
 export type TestDBOrderDir = 'asc' | 'desc'

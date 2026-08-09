@@ -110,6 +110,8 @@ export function TestDBPage() {
                 <tr>
                   <th>Test ID</th>
                   <th>Description</th>
+                  <th>Created by</th>
+                  <th>Created at</th>
                   <th className="w-28 text-right">Actions</th>
                 </tr>
               </thead>
@@ -118,6 +120,10 @@ export function TestDBPage() {
                   <tr key={item.test_id}>
                     <td className="font-mono text-xs text-slate-500">{item.test_id}</td>
                     <td>{item.desc_test || <span className="italic text-slate-600">Empty</span>}</td>
+                    <td className="font-mono text-xs text-slate-500">{item.created_by || null}</td>
+                    <td className="whitespace-nowrap text-sm text-slate-600">
+                      <CreatedAt value={item.created_at} />
+                    </td>
                     <td>
                       <div className="flex justify-end gap-1">
                         <button
@@ -304,5 +310,21 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
         Create record
       </button>
     </div>
+  )
+}
+
+function CreatedAt({ value }: { value?: string | null }) {
+  if (!value) return null
+
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return <span title={value}>{value}</span>
+
+  return (
+    <time dateTime={value} title={date.toLocaleString()}>
+      {new Intl.DateTimeFormat('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }).format(date)}
+    </time>
   )
 }
