@@ -112,6 +112,8 @@ export function TestDBPage() {
                   <th>Description</th>
                   <th>Created by</th>
                   <th>Created at</th>
+                  <th>Updated by</th>
+                  <th>Updated at</th>
                   <th className="w-28 text-right">Actions</th>
                 </tr>
               </thead>
@@ -122,7 +124,11 @@ export function TestDBPage() {
                     <td>{item.desc_test || <span className="italic text-slate-600">Empty</span>}</td>
                     <td className="font-mono text-xs text-slate-500">{item.created_by || null}</td>
                     <td className="whitespace-nowrap text-sm text-slate-600">
-                      <CreatedAt value={item.created_at} />
+                      <FormattedDate value={item.created_at} />
+                    </td>
+                    <td className="font-mono text-xs text-slate-500">{item.updated_by || null}</td>
+                    <td className="whitespace-nowrap text-sm text-slate-600">
+                      <FormattedDate value={item.updated_at} />
                     </td>
                     <td>
                       <div className="flex justify-end gap-1">
@@ -313,7 +319,7 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
   )
 }
 
-function CreatedAt({ value }: { value?: string | null }) {
+function FormattedDate({ value }: { value?: string | null }) {
   if (!value) return null
 
   const date = new Date(value)
