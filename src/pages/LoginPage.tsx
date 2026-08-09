@@ -61,13 +61,13 @@ export function LoginPage() {
       </div>
       <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
         <Field label="Username" error={errors.username?.message}>
-          <Input autoComplete="username" placeholder="rizki" {...register('username')} />
+          <Input autoComplete="username" placeholder="Enter your username" {...register('username')} />
         </Field>
         <Field label="Password" error={errors.password?.message}>
           <Input
             type="password"
             autoComplete="current-password"
-            placeholder="At least 8 characters"
+            placeholder="Enter your password"
             {...register('password')}
           />
         </Field>
