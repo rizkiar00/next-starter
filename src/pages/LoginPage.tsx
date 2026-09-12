@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowRight, ExternalLink, Github } from 'lucide-react'
+import { ArrowRight, ExternalLink, Github, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -58,6 +58,14 @@ export function LoginPage() {
           Frontend repository
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
+        <Link
+          className="ml-5 mt-3 inline-flex items-center gap-2 text-sm font-medium text-cyan-700 transition hover:text-cyan-600"
+          to="/profile"
+        >
+          <UserRound className="h-4 w-4" />
+          Developer profile
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
       </div>
       <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
         <Field label="Username" error={errors.username?.message}>

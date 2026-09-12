@@ -1,0 +1,282 @@
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Building2,
+  Download,
+  ExternalLink,
+  Github,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  MapPin,
+} from 'lucide-react'
+import { Link } from 'react-router-dom'
+
+const skillGroups = [
+  { label: 'Languages', items: ['Golang', 'Java', 'Spring Boot', 'SQL'] },
+  {
+    label: 'Backend & architecture',
+    items: ['REST APIs', 'Microservices', 'Distributed Systems', 'System Design', 'Clean Architecture'],
+  },
+  {
+    label: 'Data & infrastructure',
+    items: ['PostgreSQL', 'SQL Server', 'Oracle', 'Redis', 'Docker', 'Kubernetes'],
+  },
+  {
+    label: 'Delivery & observability',
+    items: ['GCP', 'Jenkins', 'GitLab CI/CD', 'ELK Stack', 'Unit Testing'],
+  },
+]
+
+const experience = [
+  {
+    role: 'Associate Software Development Engineer',
+    company: 'Bank Sinarmas · Shariah Platform',
+    period: 'January 2024 — Present',
+    location: 'Tangerang Selatan, Indonesia',
+    highlights: [
+      'Technical owner for Loan Origination System and Mudharabah Muqayadah financing platforms.',
+      'Digitized multi-level financing approvals and automated operational financing workflows.',
+      'Migrated legacy Core Loan services from ASP Classic to Golang with REST APIs and JWT authentication.',
+      'Improved API response time by more than 80% through SQL optimization and pagination.',
+      'Introduced Redis-backed RBAC caching, structured ELK logging, and backend unit tests.',
+    ],
+  },
+  {
+    role: 'Digital Solution Junior Developer',
+    company: 'Bank Sinarmas',
+    period: 'July 2021 — January 2024',
+    location: 'Jakarta, Indonesia',
+    highlights: [
+      'Developed backend services for a microservices-based mobile banking platform.',
+      'Owned Time Deposit and Target Saving backend workflows, including auto-debit and fund locking.',
+      'Built Java and React back-office applications for onboarding and operational approval flows.',
+    ],
+  },
+]
+
+export function ProfilePage() {
+  return (
+    <main className="min-h-screen bg-slate-50">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <Link
+            className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900"
+            to="/login"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to console
+          </Link>
+          <a className="btn-primary" href="/resume/rizki-achmad-riyanto-resume.pdf" download>
+            <Download className="h-4 w-4" />
+            Download résumé
+          </a>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <section className="grid gap-10 border-b border-slate-200 pb-14 lg:grid-cols-[1fr_360px] lg:items-end">
+          <div>
+            <p className="eyebrow">Backend engineer</p>
+            <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight text-slate-950 sm:text-6xl">
+              Rizki Achmad Riyanto
+            </h1>
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
+              Backend engineer with five years of experience building mission-critical banking systems using
+              Golang and Java, with a focus on financial automation, reliable REST APIs, and legacy
+              modernization.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-600">
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-cyan-700" />
+                South Tangerang, Indonesia
+              </span>
+              <a
+                className="inline-flex items-center gap-2 hover:text-cyan-700"
+                href="mailto:rizkiar2198@gmail.com"
+              >
+                <Mail className="h-4 w-4 text-cyan-700" />
+                rizkiar2198@gmail.com
+              </a>
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <ProfileLink
+              icon={Github}
+              label="GitHub"
+              detail="rizkiar00"
+              href="https://github.com/rizkiar00"
+            />
+            <ProfileLink
+              icon={Linkedin}
+              label="LinkedIn"
+              detail="rizki-achmad-riyanto"
+              href="https://www.linkedin.com/in/rizki-achmad-riyanto"
+            />
+          </div>
+        </section>
+
+        <ProfileSection number="01" title="Expertise">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {skillGroups.map((group) => (
+              <article className="panel p-5" key={group.label}>
+                <h3 className="font-semibold text-slate-900">{group.label}</h3>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span
+                      className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700"
+                      key={skill}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </ProfileSection>
+
+        <ProfileSection number="02" title="Experience" bordered>
+          <div className="space-y-10">
+            {experience.map((item) => (
+              <article className="relative border-l-2 border-cyan-200 pl-7" key={item.role}>
+                <span className="absolute -left-[7px] top-1 h-3 w-3 rounded-full border-2 border-cyan-600 bg-white" />
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h3 className="text-lg font-semibold text-slate-900">{item.role}</h3>
+                    <p className="mt-1 font-medium text-cyan-700">{item.company}</p>
+                  </div>
+                  <div className="text-sm text-slate-500 sm:text-right">
+                    <p>{item.period}</p>
+                    <p>{item.location}</p>
+                  </div>
+                </div>
+                <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-600">
+                  {item.highlights.map((highlight) => (
+                    <li className="flex gap-3" key={highlight}>
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600" />
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </ProfileSection>
+
+        <ProfileSection number="03" title="Selected work" bordered>
+          <article className="overflow-hidden rounded-2xl bg-slate-900 p-7 text-white sm:p-9">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
+              Personal project
+            </p>
+            <h3 className="mt-3 text-2xl font-semibold">Rizki Starter API</h3>
+            <p className="mt-3 max-w-2xl leading-7 text-slate-300">
+              A production-ready Golang backend template with PostgreSQL, Redis, JWT authentication, Docker,
+              Kubernetes, structured logging, health checks, and Clean Architecture.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100"
+                href="https://github.com/rizkiar00/homework"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Github className="h-4 w-4" />
+                View source
+              </a>
+              <a
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+                href="https://be.rizkistarter.com/swagger"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Live Swagger
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </article>
+        </ProfileSection>
+
+        <ProfileSection number="04" title="Education" bordered>
+          <div className="grid gap-5 md:grid-cols-2">
+            <article className="panel p-6">
+              <GraduationCap className="h-6 w-6 text-cyan-700" />
+              <h3 className="mt-4 font-semibold text-slate-900">Bachelor of Informatics</h3>
+              <p className="mt-1 text-sm text-slate-600">Telkom University · 2016–2020</p>
+              <p className="mt-3 text-sm font-medium text-slate-800">GPA 3.57 / 4.00</p>
+            </article>
+            <article className="panel p-6">
+              <Building2 className="h-6 w-6 text-cyan-700" />
+              <h3 className="mt-4 font-semibold text-slate-900">IEEE Conference Proceedings</h3>
+              <p className="mt-1 text-sm leading-6 text-slate-600">
+                Discretizing Whale Optimization Algorithm (WOA) to Optimize Long Short-Term Memory (LSTM)
+              </p>
+              <a
+                className="link mt-3 inline-flex items-center gap-1 text-sm"
+                href="https://ieeexplore.ieee.org/document/9331972"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View publication <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </article>
+          </div>
+        </ProfileSection>
+      </div>
+    </main>
+  )
+}
+
+function ProfileSection({
+  number,
+  title,
+  bordered,
+  children,
+}: {
+  number: string
+  title: string
+  bordered?: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <section
+      className={`grid gap-10 py-14 lg:grid-cols-[240px_1fr] ${bordered ? 'border-t border-slate-200' : ''}`}
+    >
+      <div>
+        <p className="text-xs font-semibold tracking-[0.18em] text-cyan-700">{number}</p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{title}</h2>
+      </div>
+      {children}
+    </section>
+  )
+}
+
+function ProfileLink({
+  icon: Icon,
+  label,
+  detail,
+  href,
+}: {
+  icon: typeof Github
+  label: string
+  detail: string
+  href: string
+}) {
+  return (
+    <a
+      className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-md"
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+    >
+      <span className="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-slate-700 group-hover:bg-cyan-50 group-hover:text-cyan-700">
+        <Icon className="h-5 w-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs text-slate-500">{label}</span>
+        <span className="block truncate text-sm font-semibold text-slate-900">{detail}</span>
+      </span>
+      <ExternalLink className="h-4 w-4 text-slate-400" />
+    </a>
+  )
+}
