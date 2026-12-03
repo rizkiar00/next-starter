@@ -9,8 +9,11 @@ export type TestDBItem = {
   /** Username of the creator, or null for a guest. */
   created_by: string | null
   created_at: string
+  /** Username of the last editor, or null for a guest or a hidden member. */
   updated_by: string | null
   updated_at: string | null
+  /** Another signed-in user made the last change; only admins and that user see the name. */
+  updated_by_hidden: boolean
   /** Whether the current visitor may delete this row. */
   can_delete: boolean
 }

@@ -67,8 +67,8 @@ export function TestDBSection({ user }: { user: AuthUser | null }) {
           <p className="eyebrow">Live demo</p>
           <h2 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">Try the Test DB</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-            A real table behind the Go API. Add a row or edit an existing one and watch it update for
-            everyone.
+            A real table behind the Go API. Guest records are shared with every visitor; records you add while
+            signed in are yours alone.
           </p>
         </div>
         <div className="flex gap-2">
@@ -171,7 +171,11 @@ export function TestDBSection({ user }: { user: AuthUser | null }) {
                     <td className="whitespace-nowrap text-sm text-slate-600">
                       <FormattedDate value={item.created_at} />
                     </td>
-                    <td className="text-sm">{item.updated_at ? <Author name={item.updated_by} /> : null}</td>
+                    <td className="text-sm">
+                      {item.updated_at ? (
+                        <Author name={item.updated_by} member={item.updated_by_hidden} />
+                      ) : null}
+                    </td>
                     <td className="whitespace-nowrap text-sm text-slate-600">
                       <FormattedDate value={item.updated_at} />
                     </td>
@@ -248,9 +252,10 @@ function AccessNotice({ user }: { user: AuthUser | null }) {
     return (
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-6 text-emerald-900">
         <p>
-          Signed in as <span className="font-semibold">{user.username}</span>. You have a bigger change limit,
-          can delete records you created, and can switch to <span className="font-semibold">My records</span>{' '}
-          to see only yours.
+          Signed in as <span className="font-semibold">{user.username}</span>. You see guest records and your
+          own; your records are hidden from guests and other users. You can edit and delete both, have a
+          bigger change limit, and can switch to <span className="font-semibold">My records</span> to see only
+          yours.
         </p>
       </div>
     )
@@ -260,13 +265,14 @@ function AccessNotice({ user }: { user: AuthUser | null }) {
     <div className="rounded-2xl border border-cyan-200 bg-cyan-50/70 p-5 text-sm leading-6 text-slate-700">
       <p className="font-semibold text-slate-900">You are browsing as a guest</p>
       <p className="mt-1">
-        No account needed: you can add new records and edit any record, with a small change limit. Records
-        added by guests are cleared automatically after about a month.
+        No account needed: you can add records and edit any guest record, with a small change limit. Guest
+        records are shared with every visitor and cleared automatically after about a month.
       </p>
       <p className="mt-3 font-semibold text-slate-900">Sign in or create a free account to:</p>
       <ul className="mt-1 list-disc space-y-0.5 pl-5">
-        <li>delete the records you created</li>
+        <li>delete guest records and your own</li>
         <li>get a much bigger change limit</li>
+        <li>keep private records that only you can see</li>
         <li>filter the table to only your records</li>
         <li>keep your records permanently</li>
       </ul>
@@ -311,11 +317,11 @@ function FilterButton({
   )
 }
 
-function Author({ name }: { name: string | null }) {
+// A username, or "Member" when another signed-in user's name is hidden from
+// this visitor, or "Guest". All three read the same; only the name is muted.
+function Author({ name, member = false }: { name: string | null; member?: boolean }) {
   if (name) return <span className="text-slate-700">{name}</span>
-  return (
-    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500">Guest</span>
-  )
+  return <span className="text-slate-400">{member ? 'Member' : 'Guest'}</span>
 }
 
 function Editor({ item, onClose }: { item: TestDBItem | 'new'; onClose: () => void }) {

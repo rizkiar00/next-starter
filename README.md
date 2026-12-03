@@ -64,17 +64,21 @@ frontend image can be deployed to different environments.
 `/dashboard` is the home page and needs no account. Sign-in and registration are separate pages linked from
 the header. `/` and the old `/test-db` URL redirect here.
 
-|           | Read | Create | Edit    | Delete   | "My records" filter |
-| --------- | ---- | ------ | ------- | -------- | ------------------- |
-| Guest     | yes  | yes    | any row | no       | no                  |
-| Signed in | yes  | yes    | any row | own rows | yes                 |
-| Admin     | yes  | yes    | any row | any row  | yes                 |
+Guest records are shared by every visitor. Records a signed-in user creates are theirs alone: guests and other
+users never see them.
 
-- Above the table, guests see what they can do and what signing in adds (deleting their own records, a much
-  bigger change limit, the "My records" filter, keeping records permanently). The page never shows exact limits,
+|           | See and edit        | Create | Delete              | "My records" filter |
+| --------- | ------------------- | ------ | ------------------- | ------------------- |
+| Guest     | guest records       | yes    | no                  | no                  |
+| Signed in | guest records + own | yes    | guest records + own | yes                 |
+| Admin     | all records         | yes    | all records         | yes                 |
+
+- Above the table, guests see what they can do and what signing in adds (deleting records, a much bigger change
+  limit, private records, the "My records" filter, keeping records permanently). The page never shows exact limits,
   so the backend can change them freely.
-- The delete button appears only on rows where the API returns `can_delete: true`. Rows created by guests are
-  labelled "Guest".
+- The delete button appears only on rows where the API returns `can_delete: true`.
+- The author columns show a username, "Guest", or "Member" when another signed-in user edited a guest record
+  (the API hides that name with `updated_by_hidden: true`).
 - Descriptions are required and limited to 255 characters, counted the way the backend counts them (one emoji is
   one character). A live counter shows the length.
 - When a guest reaches the change limit, the API answers `ERR_GUEST_LIMIT` and the editor offers sign-in and

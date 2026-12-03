@@ -30,6 +30,7 @@ function row(overrides: Partial<TestDBItem>): TestDBItem {
     created_at: '2026-12-03T10:00:00Z',
     updated_by: null,
     updated_at: null,
+    updated_by_hidden: false,
     can_delete: false,
     ...overrides,
   }
@@ -73,7 +74,8 @@ describe('TestDBSection', () => {
     renderSection(null)
 
     expect(await screen.findByText('You are browsing as a guest')).toBeInTheDocument()
-    expect(screen.getByText('delete the records you created')).toBeInTheDocument()
+    expect(screen.getByText('delete guest records and your own')).toBeInTheDocument()
+    expect(screen.getByText('keep private records that only you can see')).toBeInTheDocument()
     expect(screen.getByText('get a much bigger change limit')).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: /sign in/i }).length).toBeGreaterThan(0)
     const notice = screen.getByText('You are browsing as a guest').parentElement!
@@ -81,7 +83,7 @@ describe('TestDBSection', () => {
     expect(screen.queryByRole('button', { name: 'My records' })).not.toBeInTheDocument()
   })
 
-  it('labels guest rows and only offers delete where the API allows it', async () => {
+  it('labels authors and only offers delete where the API allows it', async () => {
     getTestDBListMock.mockResolvedValue(
       list([
         row({ test_id: 'a', desc_test: 'Guest row', created_by: null, can_delete: false }),
@@ -93,9 +95,31 @@ describe('TestDBSection', () => {
     const guestRow = (await screen.findByText('Guest row')).closest('tr')!
     const myRow = screen.getByText('My row').closest('tr')!
     expect(within(guestRow).getByText('Guest')).toBeInTheDocument()
+    expect(within(myRow).getByText('alice')).toBeInTheDocument()
     expect(within(guestRow).queryByRole('button', { name: 'Delete record' })).not.toBeInTheDocument()
     expect(within(myRow).getByRole('button', { name: 'Delete record' })).toBeInTheDocument()
     expect(within(guestRow).getByRole('button', { name: 'Edit record' })).toBeInTheDocument()
+  })
+
+  it('shows "Member" when another user edited a guest row', async () => {
+    getTestDBListMock.mockResolvedValue(
+      list([
+        row({
+          test_id: 'a',
+          desc_test: 'Edited by a member',
+          updated_at: '2026-12-03T11:00:00Z',
+          updated_by: null,
+          updated_by_hidden: true,
+        }),
+        row({ test_id: 'b', desc_test: 'Edited by a guest', updated_at: '2026-12-03T11:00:00Z' }),
+      ]),
+    )
+    renderSection(null)
+
+    const memberRow = (await screen.findByText('Edited by a member')).closest('tr')!
+    const guestRow = screen.getByText('Edited by a guest').closest('tr')!
+    expect(within(memberRow).getByText('Member')).toBeInTheDocument()
+    expect(within(guestRow).getAllByText('Guest')).toHaveLength(2)
   })
 
   it('lets signed-in users filter to their own records', async () => {
