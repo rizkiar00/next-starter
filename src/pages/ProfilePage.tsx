@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   ArrowUpRight,
+  BookOpen,
   Building2,
   Download,
   ExternalLink,
@@ -9,22 +10,41 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  type LucideIcon,
 } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
+const SWAGGER_URL = 'https://be.rizkistarter.com/swagger'
+const BACKEND_REPO = 'https://github.com/rizkiar00/go-starter'
+const FRONTEND_REPO = 'https://github.com/rizkiar00/next-starter'
+
 const skillGroups = [
-  { label: 'Languages', items: ['Golang', 'Java', 'Spring Boot', 'SQL'] },
+  { label: 'Languages', items: ['Golang', 'Java', 'SQL', 'JavaScript'] },
   {
-    label: 'Backend & architecture',
-    items: ['REST APIs', 'Microservices', 'Distributed Systems', 'System Design', 'Clean Architecture'],
+    label: 'Backend',
+    items: ['REST API', 'Microservices', 'Clean Architecture', 'JWT Authentication', 'RBAC', 'Unit Testing'],
+  },
+  { label: 'Databases', items: ['PostgreSQL', 'SQL Server', 'Oracle', 'Redis'] },
+  {
+    label: 'DevOps',
+    items: [
+      'Docker',
+      'Kubernetes',
+      'Jenkins',
+      'GitLab CI/CD',
+      'ELK Stack',
+      'SonarQube',
+      'Google Cloud Platform',
+    ],
   },
   {
-    label: 'Data & infrastructure',
-    items: ['PostgreSQL', 'SQL Server', 'Oracle', 'Redis', 'Docker', 'Kubernetes'],
+    label: 'Frameworks & platforms',
+    items: ['Spring Boot', 'Next.js', 'ReactJS', 'Pega Systems', 'Sunline Framework'],
   },
   {
-    label: 'Delivery & observability',
-    items: ['GCP', 'Jenkins', 'GitLab CI/CD', 'ELK Stack', 'Unit Testing'],
+    label: 'AI-assisted development',
+    items: ['Agentic AI', 'LLM-assisted development', 'Custom AI skills and workflows'],
   },
 ]
 
@@ -35,11 +55,15 @@ const experience = [
     period: 'January 2024 — Present',
     location: 'Tangerang Selatan, Indonesia',
     highlights: [
-      'Technical owner for Loan Origination System and Mudharabah Muqayadah financing platforms.',
-      'Digitized multi-level financing approvals and automated operational financing workflows.',
-      'Migrated legacy Core Loan services from ASP Classic to Golang with REST APIs and JWT authentication.',
-      'Improved API response time by more than 80% through SQL optimization and pagination.',
-      'Introduced Redis-backed RBAC caching, structured ELK logging, and backend unit tests.',
+      'Shipped Pega Customer Service and Teller, rebuilt in Golang and Next.js, to production in 2 weeks with 8 engineers, about 90% below the original man-day estimate.',
+      'Part of the company-wide Pega phase-out (multi-billion Rupiah annual license): moved both apps to Golang for dozens of branches and head office (100+ daily users).',
+      'Built an agentic AI workflow with custom skills that converts Pega XML into Golang code, holding 80–90% test coverage and SonarQube A ratings.',
+      'Developed Customer Service from the start and onboarded 2 Java engineers to Golang and Pega.',
+      'Advised on system design for other Pega migrations, reusing existing SQL Server and file storage to cut migration time and risk.',
+      'Owned role access, authentication and authorization per IT Security policy, and set up CI, environments and secrets for SIT, UAT and production.',
+      'Delivered a new customer-facing Golang app with Redis caching to production as technical PIC.',
+      'Migrated Core Loan services from ASP Classic to Golang with JWT-secured REST APIs, added Redis caching for access control, and cut API response time by 80%+ through query optimization.',
+      'Designed solutions for two financing platforms: a 6–10 level digital loan approval, and automated disbursement and profit-sharing for deals worth hundreds of billions of Rupiah.',
     ],
   },
   {
@@ -48,9 +72,8 @@ const experience = [
     period: 'July 2021 — January 2024',
     location: 'Jakarta, Indonesia',
     highlights: [
-      'Developed backend services for a microservices-based mobile banking platform.',
-      'Owned Time Deposit and Target Saving backend workflows, including auto-debit and fund locking.',
-      'Built Java and React back-office applications for onboarding and operational approval flows.',
+      'Reverse-engineered the Sunline framework to build Java mobile banking modules: bill payment, Time Deposit and Target Saving.',
+      'Built Java and ReactJS back-office web apps for customer onboarding and registration approval.',
     ],
   },
 ]
@@ -62,10 +85,10 @@ export function ProfilePage() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link
             className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900"
-            to="/login"
+            to="/dashboard"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to console
+            Back to the dashboard
           </Link>
           <a className="btn-primary" href="/resume/rizki-achmad-riyanto-resume.pdf" download>
             <Download className="h-4 w-4" />
@@ -77,14 +100,14 @@ export function ProfilePage() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <section className="grid gap-10 border-b border-slate-200 pb-14 lg:grid-cols-[1fr_360px] lg:items-end">
           <div>
-            <p className="eyebrow">Backend engineer</p>
+            <p className="eyebrow">Backend engineer (Golang) · Banking and fintech systems</p>
             <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight text-slate-950 sm:text-6xl">
               Rizki Achmad Riyanto
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-              Backend engineer with five years of experience building mission-critical banking systems using
-              Golang and Java, with a focus on financial automation, reliable REST APIs, and legacy
-              modernization.
+              Backend engineer with 5 years in banking systems and 2+ years of production Golang. I rebuild
+              legacy and low-code systems in Golang using agentic AI workflows, and cut API response time by
+              80%+ through query optimization.
             </p>
             <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-600">
               <span className="inline-flex items-center gap-2">
@@ -167,32 +190,32 @@ export function ProfilePage() {
         <ProfileSection number="03" title="Selected work" bordered>
           <article className="overflow-hidden rounded-2xl bg-slate-900 p-7 text-white sm:p-9">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
-              Personal project
+              Personal project · this website
             </p>
-            <h3 className="mt-3 text-2xl font-semibold">Rizki Starter API</h3>
+            <h3 className="mt-3 text-2xl font-semibold">Rizki Starter</h3>
             <p className="mt-3 max-w-2xl leading-7 text-slate-300">
-              A production-ready Golang backend template with PostgreSQL, Redis, JWT authentication, Docker,
-              Kubernetes, structured logging, health checks, and Clean Architecture.
+              A Go (Echo) API with a React and TypeScript console, deployed on Google Cloud Run with
+              PostgreSQL on Neon. JWT sessions in an HttpOnly cookie, role-based access control, a
+              contract-first OpenAPI spec, and database-backed change quotas that keep a public demo safe and
+              cheap.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
+              <Link
                 className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100"
-                href="https://github.com/rizkiar00/go-starter"
-                target="_blank"
-                rel="noreferrer"
+                to="/dashboard#demo"
               >
-                <Github className="h-4 w-4" />
-                View source
-              </a>
-              <a
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
-                href="https://be.rizkistarter.com/swagger"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Live Swagger
+                Try the live demo
                 <ArrowUpRight className="h-4 w-4" />
-              </a>
+              </Link>
+              <DarkLink href={SWAGGER_URL} icon={BookOpen}>
+                API docs (Swagger)
+              </DarkLink>
+              <DarkLink href={BACKEND_REPO} icon={Github}>
+                Backend code
+              </DarkLink>
+              <DarkLink href={FRONTEND_REPO} icon={Github}>
+                Frontend code
+              </DarkLink>
             </div>
           </article>
         </ProfileSection>
@@ -207,7 +230,7 @@ export function ProfilePage() {
             </article>
             <article className="panel p-6">
               <Building2 className="h-6 w-6 text-cyan-700" />
-              <h3 className="mt-4 font-semibold text-slate-900">IEEE Conference Proceedings</h3>
+              <h3 className="mt-4 font-semibold text-slate-900">IEEE Conference Proceedings, 2021</h3>
               <p className="mt-1 text-sm leading-6 text-slate-600">
                 Discretizing Whale Optimization Algorithm (WOA) to Optimize Long Short-Term Memory (LSTM)
               </p>
@@ -236,7 +259,7 @@ function ProfileSection({
   number: string
   title: string
   bordered?: boolean
-  children: React.ReactNode
+  children: ReactNode
 }) {
   return (
     <section
@@ -251,13 +274,27 @@ function ProfileSection({
   )
 }
 
+function DarkLink({ href, icon: Icon, children }: { href: string; icon: LucideIcon; children: ReactNode }) {
+  return (
+    <a
+      className="inline-flex items-center gap-2 rounded-xl border border-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+    >
+      <Icon className="h-4 w-4" />
+      {children}
+    </a>
+  )
+}
+
 function ProfileLink({
   icon: Icon,
   label,
   detail,
   href,
 }: {
-  icon: typeof Github
+  icon: LucideIcon
   label: string
   detail: string
   href: string

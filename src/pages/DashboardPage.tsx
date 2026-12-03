@@ -8,6 +8,7 @@ import {
   Timer,
   type LucideIcon,
 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useCurrentUser } from '../features/auth/hooks'
 import { TestDBSection } from '../features/test-db/components/test-db-section'
 
@@ -59,6 +60,13 @@ export function DashboardPage() {
           Rizki Starter is a starter kit for building backend services the way they are built at work: clean
           layers, a contract-first REST API, real authentication and access control, deployed on Google Cloud
           Run. Everything on this page talks to the live API.
+        </p>
+        <p className="mt-4 text-sm text-slate-500">
+          Built by{' '}
+          <Link to="/profile" className="link font-medium">
+            Rizki Achmad Riyanto
+          </Link>
+          , backend engineer (Go).
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <a href="#demo" className="btn-primary">
