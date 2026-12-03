@@ -50,7 +50,7 @@ export function LoginPage() {
         </p>
         <a
           className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-cyan-700 transition hover:text-cyan-600"
-          href="https://github.com/rizkiar00/homework-fe"
+          href="https://github.com/rizkiar00/next-starter"
           target="_blank"
           rel="noreferrer"
         >

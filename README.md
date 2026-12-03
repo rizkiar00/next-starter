@@ -1,7 +1,7 @@
 # Rizki Starter Console
 
 Rizki Starter Console is a React administration dashboard for the
-[Rizki Starter API](https://github.com/rizkiar00/homework). It provides a practical interface for
+[Rizki Starter API](https://github.com/rizkiar00/go-starter). It provides a practical interface for
 testing authentication, account recovery, protected sessions, and paginated database CRUD.
 
 ## Live Deployment
@@ -11,8 +11,8 @@ The project is deployed on Google Cloud Platform using Cloud Run.
 - **Backend API:** [https://be.rizkistarter.com](https://be.rizkistarter.com)
 - **Backend Swagger:** [https://be.rizkistarter.com/swagger](https://be.rizkistarter.com/swagger)
 - **Frontend Website:** [https://rizkistarter.com](https://rizkistarter.com)
-- **Backend GitHub:** [github.com/rizkiar00/homework](https://github.com/rizkiar00/homework)
-- **Frontend GitHub:** [github.com/rizkiar00/homework-fe](https://github.com/rizkiar00/homework-fe)
+- **Backend GitHub:** [github.com/rizkiar00/go-starter](https://github.com/rizkiar00/go-starter)
+- **Frontend GitHub:** [github.com/rizkiar00/next-starter](https://github.com/rizkiar00/next-starter)
 
 ## Features
 
@@ -90,7 +90,7 @@ Open [http://localhost:3000](http://localhost:3000). Restart the development ser
 `.env.local`.
 
 For WSL development, use a Linux installation of Node.js and keep the repository inside the WSL
-filesystem (for example, `~/work/homework-fe`) to avoid cross-platform native dependency issues.
+filesystem (for example, `~/work/next-starter`) to avoid cross-platform native dependency issues.
 
 ## Available Commands
 
