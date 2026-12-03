@@ -1,4 +1,4 @@
-import axios, { AxiosError } from 'axios'
+import axios from 'axios'
 
 export type ApiResponse<T> = {
   code: string
@@ -28,19 +28,16 @@ export const api = axios.create({
 
 // The access token travels in an HttpOnly session cookie that the backend sets
 // at login. Requests go to the same origin, so the browser attaches it itself
-// and page scripts never see the token.
+// and page scripts never see the token. A request without the cookie is
+// treated as a guest by the public endpoints.
 
-api.interceptors.response.use(
-  (response) => response,
-  (error: AxiosError<ApiErrorBody>) => {
-    // A wrong password on the login form is not an expired session.
-    const isLoginRequest = error.config?.url?.endsWith('/auth/login')
-    if (error.response?.status === 401 && !isLoginRequest) {
-      window.dispatchEvent(new Event('auth:unauthorized'))
-    }
-    return Promise.reject(error)
-  },
-)
+export function getApiErrorCode(error: unknown) {
+  return axios.isAxiosError<ApiErrorBody>(error) ? error.response?.data?.code : undefined
+}
+
+export function getApiStatus(error: unknown) {
+  return axios.isAxiosError(error) ? error.response?.status : undefined
+}
 
 export function getApiErrorMessage(error: unknown, fallback = 'Something went wrong.') {
   if (axios.isAxiosError<ApiErrorBody>(error)) {

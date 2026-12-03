@@ -1,74 +1,122 @@
-import { ArrowRight, Database, KeyRound, ShieldCheck, UserRound } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import {
+  ArrowDown,
+  BookOpen,
+  Boxes,
+  Github,
+  KeyRound,
+  ShieldCheck,
+  Timer,
+  type LucideIcon,
+} from 'lucide-react'
 import { useCurrentUser } from '../features/auth/hooks'
+import { TestDBSection } from '../features/test-db/components/test-db-section'
+
+const SWAGGER_URL = 'https://be.rizkistarter.com/swagger'
+const BACKEND_REPO = 'https://github.com/rizkiar00/go-starter'
+const FRONTEND_REPO = 'https://github.com/rizkiar00/next-starter'
+
+const features: { icon: LucideIcon; title: string; body: string }[] = [
+  {
+    icon: KeyRound,
+    title: 'Complete authentication',
+    body: 'Registration with email verification, login, logout and password reset. Sessions live in an HttpOnly cookie, so page scripts never see the token.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Role-based access',
+    body: 'Every private endpoint is checked against the caller’s role and its allowed actions, stored in PostgreSQL and manageable through the API.',
+  },
+  {
+    icon: Timer,
+    title: 'Abuse protection',
+    body: 'Per-IP and per-account change limits, daily caps, a daily email budget and failed-login lockout keep a public demo cheap and safe.',
+  },
+  {
+    icon: Boxes,
+    title: 'Clean architecture',
+    body: 'Controller, usecase and repository layers, routes generated from an OpenAPI contract, SQL migrations and unit tests.',
+  },
+]
+
+const stack = [
+  { label: 'Backend', items: ['Go', 'Echo', 'GORM', 'PostgreSQL (Neon)', 'JWT', 'OpenAPI'] },
+  { label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'TanStack Query'] },
+  { label: 'Infrastructure', items: ['Docker', 'Nginx', 'Google Cloud Run'] },
+]
 
 export function DashboardPage() {
   const { data: user } = useCurrentUser()
+  const firstName = user?.full_name?.split(' ')[0] || user?.username
+
   return (
-    <div className="space-y-6">
-      <section>
-        <p className="eyebrow">Overview</p>
-        <h2 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">
-          Good to see you, {user?.full_name?.split(' ')[0] || user?.username}.
-        </h2>
-        <p className="mt-2 max-w-2xl text-slate-600">
-          Your authenticated console is ready to exercise the starter API.
+    <div className="space-y-14">
+      <section className="pt-4">
+        <p className="eyebrow">{firstName ? `Welcome back, ${firstName}` : 'Full-stack starter project'}</p>
+        <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
+          A production-style Go API with a React console on top.
+        </h1>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
+          Rizki Starter is a starter kit for building backend services the way they are built at work: clean
+          layers, a contract-first REST API, real authentication and access control, deployed on Google Cloud
+          Run. Everything on this page talks to the live API.
         </p>
-      </section>
-      <div className="grid gap-4 md:grid-cols-3">
-        <Stat icon={UserRound} label="Signed in as" value={user?.username || '—'} />
-        <Stat icon={ShieldCheck} label="Current role" value={user?.role || '—'} />
-        <Stat icon={KeyRound} label="Session" value="Authenticated" />
-      </div>
-      <section className="panel overflow-hidden">
-        <div className="grid md:grid-cols-[1fr_280px]">
-          <div className="p-6 sm:p-8">
-            <span className="inline-flex rounded-lg bg-cyan-50 p-2 text-cyan-700">
-              <Database className="h-5 w-5" />
-            </span>
-            <h3 className="mt-5 text-xl font-semibold text-slate-900">Test the database workflow</h3>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">
-              Create, update, sort, paginate, and delete Test DB records through the protected API endpoints.
-            </p>
-            <Link to="/test-db" className="btn-primary mt-6 w-fit">
-              Open Test DB <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="border-t border-slate-200 bg-slate-50/70 p-6 md:border-l md:border-t-0">
-            <p className="eyebrow">Current identity</p>
-            <dl className="mt-4 space-y-4 text-sm">
-              <Info label="User ID" value={user?.user_id} mono />
-              <Info label="Email" value={user?.email} />
-              <Info label="Role" value={user?.role} />
-            </dl>
-          </div>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href="#demo" className="btn-primary">
+            <ArrowDown className="h-4 w-4" />
+            Try the live demo
+          </a>
+          <a href={SWAGGER_URL} target="_blank" rel="noreferrer" className="btn-secondary">
+            <BookOpen className="h-4 w-4" />
+            API docs (Swagger)
+          </a>
+          <a href={BACKEND_REPO} target="_blank" rel="noreferrer" className="btn-secondary">
+            <Github className="h-4 w-4" />
+            Backend code
+          </a>
+          <a href={FRONTEND_REPO} target="_blank" rel="noreferrer" className="btn-secondary">
+            <Github className="h-4 w-4" />
+            Frontend code
+          </a>
         </div>
       </section>
-    </div>
-  )
-}
-function Stat({ icon: Icon, label, value }: { icon: typeof UserRound; label: string; value: string }) {
-  return (
-    <div className="panel p-5">
-      <div className="flex items-center gap-3">
-        <span className="rounded-lg bg-cyan-50 p-2 text-cyan-700">
-          <Icon className="h-4 w-4" />
-        </span>
-        <div>
-          <p className="text-xs text-slate-500">{label}</p>
-          <p className="mt-0.5 font-medium text-slate-900">{value}</p>
+
+      <section>
+        <p className="eyebrow">What is inside</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {features.map(({ icon: Icon, title, body }) => (
+            <article key={title} className="panel p-5">
+              <span className="inline-flex rounded-lg bg-cyan-50 p-2 text-cyan-700">
+                <Icon className="h-5 w-5" />
+              </span>
+              <h2 className="mt-4 font-semibold text-slate-900">{title}</h2>
+              <p className="mt-1.5 text-sm leading-6 text-slate-600">{body}</p>
+            </article>
+          ))}
         </div>
-      </div>
-    </div>
-  )
-}
-function Info({ label, value, mono }: { label: string; value?: string; mono?: boolean }) {
-  return (
-    <div>
-      <dt className="text-slate-500">{label}</dt>
-      <dd className={`mt-1 break-all text-slate-700 ${mono ? 'font-mono text-xs' : ''}`}>
-        {value || 'Not provided'}
-      </dd>
+      </section>
+
+      <section>
+        <p className="eyebrow">Tech stack</p>
+        <div className="panel mt-4 divide-y divide-slate-200">
+          {stack.map((group) => (
+            <div key={group.label} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center">
+              <p className="w-36 shrink-0 text-sm font-medium text-slate-500">{group.label}</p>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-700"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <TestDBSection user={user ?? null} />
     </div>
   )
 }

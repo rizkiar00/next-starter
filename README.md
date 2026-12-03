@@ -1,8 +1,8 @@
 # Rizki Starter Console
 
-Rizki Starter Console is a React administration dashboard for the
-[Rizki Starter API](https://github.com/rizkiar00/go-starter). It provides a practical interface for
-testing authentication, account recovery, protected sessions, and paginated database CRUD.
+Rizki Starter Console is the React frontend for the
+[Rizki Starter API](https://github.com/rizkiar00/go-starter). Its public dashboard explains the project and ends
+with a live Test DB table that anyone can try without an account; signing in unlocks more.
 
 ## Live Deployment
 
@@ -20,8 +20,8 @@ The project is deployed on Google Cloud Platform using Cloud Run.
 - Verification-code resend with a cooldown
 - Login, session validation, and logout
 - Forgot-password and reset-password flows
-- Protected responsive dashboard
-- Test DB create, read, update, and delete operations
+- Public dashboard: project overview, feature list, tech stack and links
+- Live Test DB table for guests and signed-in users (see below)
 - Pagination and server-side ordering
 - Shared API error handling and toast notifications
 - HttpOnly cookie session (the access token is never readable by page scripts)
@@ -59,16 +59,37 @@ using `.env.local`.
 The backend URL is therefore not embedded in the production JavaScript bundle, and the same
 frontend image can be deployed to different environments.
 
+## Dashboard And Test DB
+
+`/dashboard` is the home page and needs no account. Sign-in and registration are separate pages linked from
+the header. `/` and the old `/test-db` URL redirect here.
+
+|           | Read | Create | Edit    | Delete   | "My records" filter |
+| --------- | ---- | ------ | ------- | -------- | ------------------- |
+| Guest     | yes  | yes    | any row | no       | no                  |
+| Signed in | yes  | yes    | any row | own rows | yes                 |
+| Admin     | yes  | yes    | any row | any row  | yes                 |
+
+- Above the table, guests see what they can do and what signing in adds (deleting their own records, a much
+  bigger change limit, the "My records" filter, keeping records permanently). The page never shows exact limits,
+  so the backend can change them freely.
+- The delete button appears only on rows where the API returns `can_delete: true`. Rows created by guests are
+  labelled "Guest".
+- Descriptions are required and limited to 255 characters, counted the way the backend counts them (one emoji is
+  one character). A live counter shows the length.
+- When a guest reaches the change limit, the API answers `ERR_GUEST_LIMIT` and the editor offers sign-in and
+  registration right next to the error.
+
 ## Session Handling
 
 The backend sets the access token as an `HttpOnly`, `Secure`, `SameSite=Strict` cookie when you sign in.
 The browser attaches it to every `/api` request on its own; the frontend never reads or stores the token,
 so an injected script cannot steal it from `localStorage`.
 
-- Protected pages ask `GET /auth/me` whether the session is valid. A `401` sends the user to the login page;
-  a network error shows a retry button instead of signing the user out.
-- Any `401` from another API call clears cached data and returns to the login page.
-- Signing out calls `POST /auth/logout`, which clears the cookie.
+- The page asks `GET /auth/me` who the visitor is. A `401` there simply means "guest".
+- If a session ends while the page is open, the backend clears the cookie in its `401` response and the page
+  re-checks `GET /auth/me`, so the visitor continues as a guest.
+- Signing out calls `POST /auth/logout`, which clears the cookie, and the page stays on the dashboard.
 
 This relies on the browser reaching the API through the same origin (`/api`), which the Vite dev proxy and
 the production Nginx proxy both provide. Safari may refuse `Secure` cookies on `http://localhost`; if you
@@ -113,6 +134,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Restart the development server after changing
 `.env.local`.
+
+To check the frontend without running the backend locally, point the dev proxy at the deployed API:
+
+```env
+VITE_API_BASE_URL=https://be.rizkistarter.com
+```
+
+Everything you create or edit this way is stored in the production database and counts against its limits.
 
 For WSL development, use a Linux installation of Node.js and keep the repository inside the WSL
 filesystem (for example, `~/work/next-starter`) to avoid cross-platform native dependency issues.

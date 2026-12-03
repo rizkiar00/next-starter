@@ -1,5 +1,6 @@
-import { ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ShieldCheck } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 
 export function AuthShell({
   title,
@@ -20,7 +21,7 @@ export function AuthShell({
           </span>
           <div>
             <p className="font-semibold text-slate-900">Rizki Starter</p>
-            <p className="text-xs text-slate-500">API Console</p>
+            <p className="text-xs text-slate-500">Go API + React console</p>
           </div>
         </div>
         <section className="panel p-6 sm:p-8">
@@ -28,6 +29,10 @@ export function AuthShell({
           <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
           <div className="mt-7">{children}</div>
         </section>
+        <Link to="/dashboard" className="link mt-6 flex items-center justify-center gap-2 text-sm">
+          <ArrowLeft className="h-4 w-4" />
+          Back to the dashboard
+        </Link>
       </div>
     </main>
   )

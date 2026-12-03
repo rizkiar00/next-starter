@@ -1,32 +1,17 @@
-import { Database, LayoutDashboard, LogOut, Menu, ShieldCheck, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { LogIn, LogOut, ShieldCheck, UserPlus, UserRound } from 'lucide-react'
+import { useState } from 'react'
+import { Link, Outlet } from 'react-router-dom'
 import { logout } from '../../features/auth/api'
-import { useCurrentUser } from '../../features/auth/hooks'
+import { authKeys, useCurrentUser } from '../../features/auth/hooks'
 import { queryClient } from '../../lib/query-client'
 import { useToast } from '../ui/toast'
 
-const navigation = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/test-db', label: 'Test DB', icon: Database },
-]
-
+// Public shell: guests and signed-in users see the same pages. Sign-in and
+// registration live on their own pages.
 export function AppLayout() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [loggingOut, setLoggingOut] = useState(false)
-  const navigate = useNavigate()
-  const location = useLocation()
-  const { showToast } = useToast()
   const { data: user, isLoading } = useCurrentUser()
-
-  useEffect(() => {
-    const handleUnauthorized = () => {
-      queryClient.clear()
-      navigate('/login', { replace: true })
-    }
-    window.addEventListener('auth:unauthorized', handleUnauthorized)
-    return () => window.removeEventListener('auth:unauthorized', handleUnauthorized)
-  }, [navigate])
+  const [loggingOut, setLoggingOut] = useState(false)
+  const { showToast } = useToast()
 
   async function handleLogout() {
     setLoggingOut(true)
@@ -35,89 +20,68 @@ export function AppLayout() {
     } catch {
       /* the server clears the cookie; if it is unreachable the cookie still expires on its own */
     }
-    queryClient.clear()
+    queryClient.setQueryData(authKeys.me, null)
+    await queryClient.invalidateQueries()
+    setLoggingOut(false)
     showToast('You have been signed out.')
-    navigate('/login', { replace: true })
   }
 
-  const title = location.pathname === '/test-db' ? 'Test DB' : 'Dashboard'
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
-      {menuOpen ? (
-        <button
-          className="fixed inset-0 z-30 bg-slate-900/35 lg:hidden"
-          onClick={() => setMenuOpen(false)}
-          aria-label="Close navigation overlay"
-        />
-      ) : null}
-      <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[260px] flex-col border-r border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/60 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:shadow-none ${menuOpen ? 'translate-x-0' : '-translate-x-full'}`}
-      >
-        <div className="flex h-14 items-center gap-3 px-2">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-cyan-600 text-white">
-            <ShieldCheck className="h-5 w-5" />
-          </span>
-          <div>
-            <p className="font-semibold text-slate-900">Rizki Starter</p>
-            <p className="text-xs text-slate-500">API Console</p>
-          </div>
-          <button
-            className="ml-auto text-slate-400 lg:hidden"
-            onClick={() => setMenuOpen(false)}
-            aria-label="Close navigation"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-        <nav className="mt-7 space-y-1">
-          {navigation.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              onClick={() => setMenuOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${isActive ? 'bg-cyan-50 text-cyan-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`
-              }
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
+          <Link to="/dashboard" className="flex items-center gap-3">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-cyan-600 text-white">
+              <ShieldCheck className="h-5 w-5" />
+            </span>
+            <span className="hidden sm:block">
+              <span className="block font-semibold text-slate-900">Rizki Starter</span>
+              <span className="block text-xs text-slate-500">Go API + React console</span>
+            </span>
+          </Link>
+          <nav className="ml-auto flex items-center gap-2">
+            <Link
+              to="/profile"
+              className="hidden px-2 text-sm font-medium text-slate-600 hover:text-slate-900 md:block"
             >
-              <Icon className="h-4 w-4" />
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="mt-auto border-t border-slate-200 pt-4">
-          <div className="mb-3 px-2">
-            <p className="truncate text-sm font-medium text-slate-800">
-              {isLoading ? 'Loading account…' : user?.full_name || user?.username}
-            </p>
-            <p className="truncate text-xs text-slate-500">{user?.email || user?.role}</p>
-          </div>
-          <button className="btn-secondary w-full" onClick={handleLogout} disabled={loggingOut}>
-            <LogOut className="h-4 w-4" />
-            {loggingOut ? 'Signing out…' : 'Sign out'}
-          </button>
+              Developer
+            </Link>
+            {isLoading ? null : user ? (
+              <>
+                <span className="hidden items-center gap-2 rounded-full bg-slate-100 px-3 py-1.5 text-sm text-slate-700 sm:inline-flex">
+                  <UserRound className="h-4 w-4 text-slate-500" />
+                  {user.username}
+                </span>
+                <button className="btn-secondary" onClick={handleLogout} disabled={loggingOut}>
+                  <LogOut className="h-4 w-4" />
+                  {loggingOut ? 'Signing out…' : 'Sign out'}
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" state={{ from: '/dashboard' }} className="btn-secondary">
+                  <LogIn className="h-4 w-4" />
+                  Sign in
+                </Link>
+                <Link to="/register" className="btn-primary">
+                  <UserPlus className="h-4 w-4" />
+                  <span className="hidden sm:inline">Create account</span>
+                  <span className="sm:hidden">Sign up</span>
+                </Link>
+              </>
+            )}
+          </nav>
         </div>
-      </aside>
-      <div className="min-w-0">
-        <header className="sticky top-0 z-20 flex h-16 items-center border-b border-slate-200 bg-white/85 px-4 backdrop-blur lg:px-8">
-          <button
-            className="mr-3 text-slate-400 lg:hidden"
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open navigation"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
-          <div>
-            <p className="text-xs uppercase tracking-[0.16em] text-slate-500">Console</p>
-            <h1 className="font-semibold text-slate-900">{title}</h1>
-          </div>
-          <span className="ml-auto rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
-            API connected
-          </span>
-        </header>
-        <main className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
-          <Outlet />
-        </main>
-      </div>
+      </header>
+      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <Outlet />
+      </main>
+      <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+        Built by{' '}
+        <Link to="/profile" className="link">
+          Rizki Achmad Riyanto
+        </Link>
+      </footer>
     </div>
   )
 }

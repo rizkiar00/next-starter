@@ -1,4 +1,4 @@
-import { api, type ApiResponse, type EmptyApiResponse } from '../../lib/api'
+import { api, getApiStatus, type ApiResponse, type EmptyApiResponse } from '../../lib/api'
 import type {
   AuthUser,
   LoginRequest,
@@ -26,8 +26,14 @@ export async function forgotPassword(email: string) {
 export async function resetPassword(payload: ResetPasswordRequest) {
   return (await api.post<EmptyApiResponse>('/auth/reset-password', payload)).data
 }
-export async function getCurrentUser() {
-  return (await api.get<ApiResponse<AuthUser>>('/auth/me')).data.data
+// Returns null for guests: a 401 here only means "not signed in".
+export async function getCurrentUser(): Promise<AuthUser | null> {
+  try {
+    return (await api.get<ApiResponse<AuthUser>>('/auth/me')).data.data
+  } catch (error) {
+    if (getApiStatus(error) === 401) return null
+    throw error
+  }
 }
 export async function logout() {
   return (await api.post<EmptyApiResponse>('/auth/logout')).data
