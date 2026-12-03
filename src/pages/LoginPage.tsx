@@ -8,7 +8,6 @@ import { AuthShell } from '../features/auth/components/auth-shell'
 import { login } from '../features/auth/api'
 import { Field, InlineError, Input } from '../components/ui/form'
 import { getApiErrorMessage } from '../lib/api'
-import { setToken } from '../lib/auth-token'
 import { queryClient } from '../lib/query-client'
 
 const schema = z.object({
@@ -29,9 +28,9 @@ export function LoginPage() {
   async function onSubmit(values: Values) {
     setError('')
     try {
-      const response = await login(values)
-      setToken(response.data.access_token, response.data.expires_in)
-      await queryClient.invalidateQueries()
+      // The backend sets the HttpOnly session cookie; the token in the body is for API clients.
+      await login(values)
+      queryClient.clear()
       const from = (location.state as { from?: string } | null)?.from
       navigate(from?.startsWith('/') ? from : '/dashboard', { replace: true })
     } catch (err) {

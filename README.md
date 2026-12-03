@@ -24,7 +24,7 @@ The project is deployed on Google Cloud Platform using Cloud Run.
 - Test DB create, read, update, and delete operations
 - Pagination and server-side ordering
 - Shared API error handling and toast notifications
-- Token expiry and unauthorized-session handling
+- HttpOnly cookie session (the access token is never readable by page scripts)
 
 ## Tech Stack
 
@@ -58,6 +58,31 @@ using `.env.local`.
 
 The backend URL is therefore not embedded in the production JavaScript bundle, and the same
 frontend image can be deployed to different environments.
+
+## Session Handling
+
+The backend sets the access token as an `HttpOnly`, `Secure`, `SameSite=Strict` cookie when you sign in.
+The browser attaches it to every `/api` request on its own; the frontend never reads or stores the token,
+so an injected script cannot steal it from `localStorage`.
+
+- Protected pages ask `GET /auth/me` whether the session is valid. A `401` sends the user to the login page;
+  a network error shows a retry button instead of signing the user out.
+- Any `401` from another API call clears cached data and returns to the login page.
+- Signing out calls `POST /auth/logout`, which clears the cookie.
+
+This relies on the browser reaching the API through the same origin (`/api`), which the Vite dev proxy and
+the production Nginx proxy both provide. Safari may refuse `Secure` cookies on `http://localhost`; if you
+cannot stay signed in there during development, set `AUTH_COOKIE_SECURE=false` on the local backend.
+
+## Client IP Forwarding
+
+The backend rate-limits per client IP. Because every browser request reaches the backend through this
+Nginx, the backend would otherwise see the Nginx address for everyone. Nginx therefore sends the browser IP
+in `X-Client-IP`, together with `X-Proxy-Secret`. The backend trusts `X-Client-IP` only when the secret
+matches its `HTTP_PROXY_SECRET`, and Nginx overwrites both headers, so a browser cannot forge them.
+
+Set `BACKEND_PROXY_SECRET` (frontend) and `HTTP_PROXY_SECRET` (backend) to the same random value, for
+example from `openssl rand -base64 32`. When it is empty, Nginx sends neither header.
 
 ## Requirements
 
@@ -131,6 +156,7 @@ Configure the following runtime environment variable on the frontend Cloud Run s
 
 ```env
 VITE_API_BASE_URL=https://be.rizkistarter.com
+BACKEND_PROXY_SECRET=<same value as the backend HTTP_PROXY_SECRET>
 ```
 
 The frontend image can be built without this variable, but the Nginx container requires it when it

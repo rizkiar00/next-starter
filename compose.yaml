@@ -3,5 +3,6 @@ services:
     build: .
     environment:
       VITE_API_BASE_URL: ${VITE_API_BASE_URL:?Set VITE_API_BASE_URL in .env}
+      BACKEND_PROXY_SECRET: ${BACKEND_PROXY_SECRET:-}
     ports:
       - '${PORT:-8080}:8080'

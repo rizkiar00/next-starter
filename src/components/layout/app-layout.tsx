@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { logout } from '../../features/auth/api'
 import { useCurrentUser } from '../../features/auth/hooks'
-import { clearToken } from '../../lib/auth-token'
 import { queryClient } from '../../lib/query-client'
 import { useToast } from '../ui/toast'
 
@@ -18,7 +17,7 @@ export function AppLayout() {
   const navigate = useNavigate()
   const location = useLocation()
   const { showToast } = useToast()
-  const { data: user, isLoading, isError } = useCurrentUser()
+  const { data: user, isLoading } = useCurrentUser()
 
   useEffect(() => {
     const handleUnauthorized = () => {
@@ -29,19 +28,13 @@ export function AppLayout() {
     return () => window.removeEventListener('auth:unauthorized', handleUnauthorized)
   }, [navigate])
 
-  if (isError) {
-    clearToken()
-    return <NavigateToLogin />
-  }
-
   async function handleLogout() {
     setLoggingOut(true)
     try {
       await logout()
     } catch {
-      /* local logout must still succeed */
+      /* the server clears the cookie; if it is unreachable the cookie still expires on its own */
     }
-    clearToken()
     queryClient.clear()
     showToast('You have been signed out.')
     navigate('/login', { replace: true })
@@ -125,18 +118,6 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
-    </div>
-  )
-}
-
-function NavigateToLogin() {
-  const navigate = useNavigate()
-  useEffect(() => {
-    navigate('/login', { replace: true })
-  }, [navigate])
-  return (
-    <div className="grid min-h-screen place-items-center text-sm text-slate-400">
-      Session expired. Redirecting…
     </div>
   )
 }

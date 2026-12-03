@@ -1,5 +1,4 @@
 import axios, { AxiosError } from 'axios'
-import { clearToken, getToken } from './auth-token'
 
 export type ApiResponse<T> = {
   code: string
@@ -27,18 +26,16 @@ export const api = axios.create({
   timeout: 15_000,
 })
 
-api.interceptors.request.use((config) => {
-  const token = getToken()
-  if (token) config.headers.Authorization = `Bearer ${token}`
-  return config
-})
+// The access token travels in an HttpOnly session cookie that the backend sets
+// at login. Requests go to the same origin, so the browser attaches it itself
+// and page scripts never see the token.
 
 api.interceptors.response.use(
   (response) => response,
   (error: AxiosError<ApiErrorBody>) => {
+    // A wrong password on the login form is not an expired session.
     const isLoginRequest = error.config?.url?.endsWith('/auth/login')
-    if (error.response?.status === 401 && !isLoginRequest && getToken()) {
-      clearToken()
+    if (error.response?.status === 401 && !isLoginRequest) {
       window.dispatchEvent(new Event('auth:unauthorized'))
     }
     return Promise.reject(error)
