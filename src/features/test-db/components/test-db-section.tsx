@@ -63,17 +63,12 @@ export function TestDBSection({ user }: { user: AuthUser | null }) {
 
   const meta = query.data?.meta
   return (
-    <section id="demo" className="scroll-mt-24 space-y-5">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="eyebrow">Live demo</p>
-          <h2 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">Try the Test DB</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-            A real table behind the Go API. Guest records are shared with every visitor; records you add while
-            signed in are yours alone.
-          </p>
-        </div>
-        <div className="flex gap-2">
+    <section id="demo" aria-labelledby="test-db-title" className="min-w-0 scroll-mt-24 space-y-5">
+      <div className="panel overflow-hidden">
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 px-4 py-3">
+          <h2 id="test-db-title" className="mr-auto text-base font-semibold">
+            Test DB
+          </h2>
           <button className="btn-secondary" onClick={() => query.refetch()} disabled={query.isFetching}>
             <RefreshCw className={`h-4 w-4 ${query.isFetching ? 'animate-spin' : ''}`} />
             Refresh
@@ -83,14 +78,9 @@ export function TestDBSection({ user }: { user: AuthUser | null }) {
             New record
           </button>
         </div>
-      </div>
-
-      <AccessNotice user={user} />
-
-      <div className="panel overflow-hidden">
-        <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
           {signedIn ? (
-            <div className="inline-flex rounded-lg border border-slate-300 p-0.5 text-sm" role="group">
+            <div className="inline-flex rounded-md border border-slate-300 p-0.5 text-sm" role="group">
               <FilterButton active={!params.mine} onClick={() => updateParams({ mine: false, page: 1 })}>
                 All records
               </FilterButton>
@@ -130,7 +120,7 @@ export function TestDBSection({ user }: { user: AuthUser | null }) {
               <option value="asc">Ascending</option>
             </select>
           </label>
-          <label className="ml-auto text-sm text-slate-600">
+          <label className="text-sm text-slate-600 sm:ml-auto">
             Rows{' '}
             <select
               className="select ml-2"
@@ -195,7 +185,7 @@ export function TestDBSection({ user }: { user: AuthUser | null }) {
                         </button>
                         {item.can_delete ? (
                           <button
-                            className="icon-button text-rose-400 hover:bg-rose-500/10"
+                            className="icon-button text-reject-400 hover:bg-reject-500/10"
                             onClick={() => setDeleteTarget(item)}
                             aria-label="Delete record"
                           >
@@ -210,7 +200,7 @@ export function TestDBSection({ user }: { user: AuthUser | null }) {
             </table>
           </div>
         )}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 p-4 text-sm text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-sm text-slate-600">
           <p>{meta ? `${meta.total} total record${meta.total === 1 ? '' : 's'}` : '—'}</p>
           <div className="flex items-center gap-3">
             <button
@@ -235,6 +225,7 @@ export function TestDBSection({ user }: { user: AuthUser | null }) {
           </div>
         </div>
       </div>
+      <AccessNotice user={user} />
       {editor ? <Editor item={editor} onClose={() => setEditor(null)} /> : null}
       {deleteTarget ? (
         <ConfirmDelete
@@ -252,7 +243,7 @@ export function TestDBSection({ user }: { user: AuthUser | null }) {
 function AccessNotice({ user }: { user: AuthUser | null }) {
   if (user) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-6 text-emerald-900">
+      <div className="max-w-prose border-l-2 border-posted-600 pl-4 text-sm leading-6 text-slate-600">
         <p>
           Signed in as <span className="font-semibold">{user.username}</span>. You see guest records and your
           own; your records are hidden from guests and other users. You can edit and delete both, have a
@@ -264,13 +255,13 @@ function AccessNotice({ user }: { user: AuthUser | null }) {
   }
 
   return (
-    <div className="rounded-2xl border border-cyan-200 bg-cyan-50/70 p-5 text-sm leading-6 text-slate-700">
+    <div className="max-w-prose border-l-2 border-go-600 pl-4 text-sm leading-6 text-slate-600">
       <p className="font-semibold text-slate-900">You are browsing as a guest</p>
       <p className="mt-1">
         No account needed: you can add records and edit any guest record, with a small change limit. Guest
         records are shared with every visitor and cleared automatically after about a month.
       </p>
-      <p className="mt-3 font-semibold text-slate-900">Sign in or create a free account to:</p>
+      <p className="mt-3 text-slate-900">Sign in or create a free account to:</p>
       <ul className="mt-1 list-disc space-y-0.5 pl-5">
         <li>delete guest records and your own</li>
         <li>get a much bigger change limit</li>
@@ -312,7 +303,7 @@ function FilterButton({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`rounded-md px-3 py-1 transition ${active ? 'bg-cyan-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+      className={`rounded-md px-3 py-1 transition ${active ? 'bg-go-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
     >
       {children}
     </button>
@@ -373,14 +364,14 @@ function Editor({ item, onClose }: { item: TestDBItem | 'new'; onClose: () => vo
           />
         </Field>
         <p
-          className={`-mt-3 text-right text-xs ${length > MAX_DESC_LENGTH ? 'text-rose-500' : 'text-slate-400'}`}
+          className={`-mt-3 text-right text-xs ${length > MAX_DESC_LENGTH ? 'text-reject-500' : 'text-slate-400'}`}
         >
           {length}/{MAX_DESC_LENGTH}
         </p>
         {error ? (
           <div
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+            className="rounded-md border border-reject-200 bg-reject-50 px-4 py-3 text-sm text-reject-700"
           >
             <p>{error}</p>
             {guestLimit ? <SignInLinks className="mt-3" /> : null}
@@ -437,7 +428,7 @@ function Modal({ title, children, onClose }: { title: string; children: ReactNod
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="panel w-full max-w-lg p-6 shadow-2xl"
+        className="panel w-full max-w-lg p-6 shadow-[0_16px_40px_rgba(28,36,48,0.18)]"
       >
         <div className="mb-5 flex items-center justify-between">
           <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
@@ -454,7 +445,7 @@ function Modal({ title, children, onClose }: { title: string; children: ReactNod
 function State({ message, error }: { message: string; error?: boolean }) {
   return (
     <div
-      className={`m-4 rounded-xl border p-8 text-center text-sm ${error ? 'border-rose-200 bg-rose-50 text-rose-700' : 'border-slate-200 text-slate-500'}`}
+      className={`m-4 rounded-md border p-8 text-center text-sm ${error ? 'border-reject-200 bg-reject-50 text-reject-700' : 'border-slate-200 text-slate-500'}`}
     >
       {message}
     </div>
@@ -463,7 +454,7 @@ function State({ message, error }: { message: string; error?: boolean }) {
 
 function EmptyState({ mine, onCreate }: { mine: boolean; onCreate: () => void }) {
   return (
-    <div className="m-4 flex flex-col items-center rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-10 text-center">
+    <div className="m-4 flex flex-col items-center rounded-md border border-dashed border-slate-300 bg-slate-50/50 p-10 text-center">
       <Database className="h-7 w-7 text-slate-400" />
       <p className="mt-3 font-medium text-slate-700">{mine ? 'You have no records yet' : 'No records yet'}</p>
       <p className="mt-1 text-sm text-slate-500">Be the first to add one.</p>

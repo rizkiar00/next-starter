@@ -84,6 +84,8 @@ users never see them.
 - Above the table, guests see what they can do and what signing in adds (deleting records, a much bigger change
   limit, private records, the "My records" filter, keeping records permanently). The page never shows exact limits,
   so the backend can change them freely.
+- Next to the table, a request log lists what the page sent to the API (method, path, status, time and error
+  code), newest first. It is kept in memory for the open tab only and never shows remaining limits.
 - The delete button appears only on rows where the API returns `can_delete: true`.
 - The author columns show a username, "Guest", or "Member" when another signed-in user edited a guest record
   (the API hides that name with `updated_by_hidden: true`).

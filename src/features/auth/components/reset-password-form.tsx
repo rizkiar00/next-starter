@@ -53,7 +53,7 @@ export function ResetPasswordForm({
       description="Use the six-digit code from your email and choose a new password."
     >
       {requested ? (
-        <div className="mb-5 flex gap-3 rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-cyan-800">
+        <div className="mb-5 flex gap-3 rounded-md border border-go-200 bg-go-50 p-3 text-sm text-go-800">
           <KeyRound className="h-5 w-5 shrink-0" />
           If the email is registered, a reset code has been sent.
         </div>

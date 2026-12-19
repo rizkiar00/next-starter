@@ -1,17 +1,4 @@
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  BookOpen,
-  Building2,
-  Download,
-  ExternalLink,
-  Github,
-  GraduationCap,
-  Linkedin,
-  Mail,
-  MapPin,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowLeft, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -62,8 +49,8 @@ const skillGroups = [
 const experience = [
   {
     role: 'Associate Software Development Engineer',
-    company: 'Bank Sinarmas · Shariah Platform',
-    period: 'January 2024 — Present',
+    company: 'Bank Sinarmas, Shariah Platform',
+    period: 'January 2024 to present',
     location: 'Tangerang Selatan, Indonesia',
     highlights: [
       'Shipped Pega Customer Service and Teller, rebuilt in Golang and Next.js, to production in 2 weeks with 8 engineers, about 90% below the original man-day estimate.',
@@ -80,7 +67,7 @@ const experience = [
   {
     role: 'Digital Solution Junior Developer',
     company: 'Bank Sinarmas',
-    period: 'July 2021 — January 2024',
+    period: 'July 2021 to January 2024',
     location: 'Jakarta, Indonesia',
     highlights: [
       'Reverse-engineered the Sunline framework to build Java mobile banking modules: bill payment, Time Deposit and Target Saving.',
@@ -91,9 +78,9 @@ const experience = [
 
 export default function ProfilePage() {
   return (
-    <main className="min-h-screen bg-slate-50">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-slate-50/90 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6">
           <Link
             className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900"
             href="/dashboard"
@@ -108,223 +95,145 @@ export default function ProfilePage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <section className="grid gap-10 border-b border-slate-200 pb-14 lg:grid-cols-[1fr_360px] lg:items-end">
-          <div>
-            <p className="eyebrow">Backend engineer (Golang) · Banking and fintech systems</p>
-            <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight text-slate-950 sm:text-6xl">
-              Rizki Achmad Riyanto
-            </h1>
-            <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-              Backend engineer with 5 years in banking systems and 2+ years of production Golang. I rebuild
-              legacy and low-code systems in Golang using agentic AI workflows, and cut API response time by
-              80%+ through query optimization.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-600">
-              <span className="inline-flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-cyan-700" />
-                South Tangerang, Indonesia
-              </span>
-              <a
-                className="inline-flex items-center gap-2 hover:text-cyan-700"
-                href="mailto:rizkiar2198@gmail.com"
-              >
-                <Mail className="h-4 w-4 text-cyan-700" />
+      <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+        <section className="pb-12">
+          <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+            Rizki Achmad Riyanto
+          </h1>
+          <p className="mt-3 text-lg text-slate-700">
+            Backend engineer (Golang), banking and fintech systems
+          </p>
+          <p className="mt-5 max-w-prose leading-7 text-slate-600">
+            Backend engineer with 5 years in banking systems and 2+ years of production Golang. I rebuild
+            legacy and low-code systems in Golang using agentic AI workflows, and cut API response time by
+            80%+ through query optimization.
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+            <li className="inline-flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-slate-400" />
+              South Tangerang, Indonesia
+            </li>
+            <li>
+              <a className="link inline-flex items-center gap-2" href="mailto:rizkiar2198@gmail.com">
+                <Mail className="h-4 w-4" />
                 rizkiar2198@gmail.com
               </a>
-            </div>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            <ProfileLink
-              icon={Github}
-              label="GitHub"
-              detail="rizkiar00"
-              href="https://github.com/rizkiar00"
-            />
-            <ProfileLink
-              icon={Linkedin}
-              label="LinkedIn"
-              detail="rizki-achmad-riyanto"
-              href="https://www.linkedin.com/in/rizki-achmad-riyanto"
-            />
-          </div>
+            </li>
+            <li>
+              <a
+                className="link inline-flex items-center gap-2"
+                href="https://github.com/rizkiar00"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Github className="h-4 w-4" />
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                className="link inline-flex items-center gap-2"
+                href="https://www.linkedin.com/in/rizki-achmad-riyanto"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Linkedin className="h-4 w-4" />
+                LinkedIn
+              </a>
+            </li>
+          </ul>
         </section>
 
-        <ProfileSection number="01" title="Expertise">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {skillGroups.map((group) => (
-              <article className="panel p-5" key={group.label}>
-                <h3 className="font-semibold text-slate-900">{group.label}</h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {group.items.map((skill) => (
-                    <span
-                      className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700"
-                      key={skill}
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </ProfileSection>
-
-        <ProfileSection number="02" title="Experience" bordered>
-          <div className="space-y-10">
+        <ProfileSection title="Experience">
+          <ol className="space-y-10">
             {experience.map((item) => (
-              <article className="relative border-l-2 border-cyan-200 pl-7" key={item.role}>
-                <span className="absolute -left-[7px] top-1 h-3 w-3 rounded-full border-2 border-cyan-600 bg-white" />
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="text-lg font-semibold text-slate-900">{item.role}</h3>
-                    <p className="mt-1 font-medium text-cyan-700">{item.company}</p>
-                  </div>
-                  <div className="text-sm text-slate-500 sm:text-right">
-                    <p>{item.period}</p>
-                    <p>{item.location}</p>
-                  </div>
-                </div>
-                <ul className="mt-5 space-y-3 text-sm leading-6 text-slate-600">
+              <li className="relative border-l border-slate-300 pl-6" key={item.role}>
+                <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-go-600" />
+                <h3 className="text-lg font-semibold">{item.role}</h3>
+                <p className="mt-0.5 text-slate-700">{item.company}</p>
+                <p className="mt-0.5 text-sm text-slate-500">
+                  {item.period}, {item.location}
+                </p>
+                <ul className="mt-4 max-w-prose list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600 marker:text-slate-400">
                   {item.highlights.map((highlight) => (
-                    <li className="flex gap-3" key={highlight}>
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-600" />
-                      {highlight}
-                    </li>
+                    <li key={highlight}>{highlight}</li>
                   ))}
                 </ul>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </ProfileSection>
 
-        <ProfileSection number="03" title="Selected work" bordered>
-          <article className="overflow-hidden rounded-2xl bg-slate-900 p-7 text-white sm:p-9">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">
-              Personal project · this website
+        <ProfileSection title="Skills">
+          <dl className="divide-y divide-slate-200 border-y border-slate-200">
+            {skillGroups.map((group) => (
+              <div className="grid gap-1 py-3 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6" key={group.label}>
+                <dt className="text-sm font-semibold text-slate-900">{group.label}</dt>
+                <dd className="text-sm leading-6 text-slate-600">{group.items.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </ProfileSection>
+
+        <ProfileSection title="Selected work">
+          <article className="panel p-6">
+            <h3 className="text-lg font-semibold">Rizki Starter, this website</h3>
+            <p className="mt-2 max-w-prose text-sm leading-6 text-slate-600">
+              A Go (Echo) API with a Next.js console, deployed on Google Cloud Run with PostgreSQL on Neon.
+              JWT sessions in an HttpOnly cookie, role-based access control, a contract-first OpenAPI spec,
+              and database-backed change limits that keep a public demo safe and cheap.
             </p>
-            <h3 className="mt-3 text-2xl font-semibold">Rizki Starter</h3>
-            <p className="mt-3 max-w-2xl leading-7 text-slate-300">
-              A Go (Echo) API with a React and TypeScript console, deployed on Google Cloud Run with
-              PostgreSQL on Neon. JWT sessions in an HttpOnly cookie, role-based access control, a
-              contract-first OpenAPI spec, and database-backed change quotas that keep a public demo safe and
-              cheap.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100"
-                href="/dashboard#demo"
-              >
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+              <Link className="btn-primary" href="/dashboard#demo">
                 Try the live demo
-                <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <DarkLink href={SWAGGER_URL} icon={BookOpen}>
+              <a className="link" href={SWAGGER_URL} target="_blank" rel="noreferrer">
                 API docs (Swagger)
-              </DarkLink>
-              <DarkLink href={BACKEND_REPO} icon={Github}>
+              </a>
+              <a className="link" href={BACKEND_REPO} target="_blank" rel="noreferrer">
                 Backend code
-              </DarkLink>
-              <DarkLink href={FRONTEND_REPO} icon={Github}>
+              </a>
+              <a className="link" href={FRONTEND_REPO} target="_blank" rel="noreferrer">
                 Frontend code
-              </DarkLink>
+              </a>
             </div>
           </article>
         </ProfileSection>
 
-        <ProfileSection number="04" title="Education" bordered>
-          <div className="grid gap-5 md:grid-cols-2">
-            <article className="panel p-6">
-              <GraduationCap className="h-6 w-6 text-cyan-700" />
-              <h3 className="mt-4 font-semibold text-slate-900">Bachelor of Informatics</h3>
-              <p className="mt-1 text-sm text-slate-600">Telkom University · 2016–2020</p>
-              <p className="mt-3 text-sm font-medium text-slate-800">GPA 3.57 / 4.00</p>
-            </article>
-            <article className="panel p-6">
-              <Building2 className="h-6 w-6 text-cyan-700" />
-              <h3 className="mt-4 font-semibold text-slate-900">IEEE Conference Proceedings, 2021</h3>
-              <p className="mt-1 text-sm leading-6 text-slate-600">
+        <ProfileSection title="Education">
+          <div className="space-y-6 text-sm leading-6">
+            <div>
+              <h3 className="font-semibold">Bachelor of Informatics, Telkom University</h3>
+              <p className="text-slate-600">2016 to 2020, GPA 3.57 of 4.00</p>
+            </div>
+            <div>
+              <h3 className="font-semibold">
                 Discretizing Whale Optimization Algorithm (WOA) to Optimize Long Short-Term Memory (LSTM)
+              </h3>
+              <p className="text-slate-600">
+                IEEE Conference Proceedings, 2021.{' '}
+                <a
+                  className="link"
+                  href="https://ieeexplore.ieee.org/document/9331972"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Read the paper
+                </a>
               </p>
-              <a
-                className="link mt-3 inline-flex items-center gap-1 text-sm"
-                href="https://ieeexplore.ieee.org/document/9331972"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View publication <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </article>
+            </div>
           </div>
         </ProfileSection>
-      </div>
-    </main>
+      </main>
+    </div>
   )
 }
 
-function ProfileSection({
-  number,
-  title,
-  bordered,
-  children,
-}: {
-  number: string
-  title: string
-  bordered?: boolean
-  children: ReactNode
-}) {
+function ProfileSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section
-      className={`grid gap-10 py-14 lg:grid-cols-[240px_1fr] ${bordered ? 'border-t border-slate-200' : ''}`}
-    >
-      <div>
-        <p className="text-xs font-semibold tracking-[0.18em] text-cyan-700">{number}</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">{title}</h2>
-      </div>
-      {children}
+    <section className="grid gap-6 border-t border-slate-200 py-12 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
+      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+      <div>{children}</div>
     </section>
-  )
-}
-
-function DarkLink({ href, icon: Icon, children }: { href: string; icon: LucideIcon; children: ReactNode }) {
-  return (
-    <a
-      className="inline-flex items-center gap-2 rounded-xl border border-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-    >
-      <Icon className="h-4 w-4" />
-      {children}
-    </a>
-  )
-}
-
-function ProfileLink({
-  icon: Icon,
-  label,
-  detail,
-  href,
-}: {
-  icon: LucideIcon
-  label: string
-  detail: string
-  href: string
-}) {
-  return (
-    <a
-      className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-md"
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-    >
-      <span className="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-slate-700 group-hover:bg-cyan-50 group-hover:text-cyan-700">
-        <Icon className="h-5 w-5" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-xs text-slate-500">{label}</span>
-        <span className="block truncate text-sm font-semibold text-slate-900">{detail}</span>
-      </span>
-      <ExternalLink className="h-4 w-4 text-slate-400" />
-    </a>
   )
 }

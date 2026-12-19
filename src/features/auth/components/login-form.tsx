@@ -1,7 +1,6 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowRight, ExternalLink, Github, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -41,33 +40,9 @@ export function LoginForm({ next }: { next?: string }) {
   }
   return (
     <AuthShell
-      title="Welcome back"
-      description="Sign in to explore and manage the Rizki Starter API from one lightweight console."
+      title="Sign in"
+      description="Signed in, you can delete records, keep private ones and make more changes to the demo."
     >
-      <div className="mb-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
-        <p className="text-sm leading-6 text-slate-600">
-          This website is a frontend dashboard for testing authentication flows, checking the current user,
-          and managing Test DB records through the Go backend API.
-        </p>
-        <a
-          className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-cyan-700 transition hover:text-cyan-600"
-          href="https://github.com/rizkiar00/next-starter"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Github className="h-4 w-4" />
-          Frontend repository
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
-        <Link
-          className="ml-5 mt-3 inline-flex items-center gap-2 text-sm font-medium text-cyan-700 transition hover:text-cyan-600"
-          href="/profile"
-        >
-          <UserRound className="h-4 w-4" />
-          Developer profile
-          <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
       <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
         <Field label="Username" error={errors.username?.message}>
           <Input autoComplete="username" placeholder="Enter your username" {...register('username')} />
@@ -83,7 +58,6 @@ export function LoginForm({ next }: { next?: string }) {
         <InlineError>{error}</InlineError>
         <button className="btn-primary w-full" disabled={isSubmitting}>
           {isSubmitting ? 'Signing in…' : 'Sign in'}
-          <ArrowRight className="h-4 w-4" />
         </button>
       </form>
       <div className="mt-6 flex justify-between text-sm">

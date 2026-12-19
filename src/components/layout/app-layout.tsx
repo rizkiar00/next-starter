@@ -1,6 +1,6 @@
 'use client'
 
-import { LogIn, LogOut, ShieldCheck, UserPlus, UserRound } from 'lucide-react'
+import { LogIn, LogOut, UserPlus, UserRound } from 'lucide-react'
 import Link from 'next/link'
 import { useState, type ReactNode } from 'react'
 import { logout } from '../../features/auth/api'
@@ -29,17 +29,11 @@ export function AppLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
-          <Link href="/dashboard" className="flex items-center gap-3">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-cyan-600 text-white">
-              <ShieldCheck className="h-5 w-5" />
-            </span>
-            <span className="hidden sm:block">
-              <span className="block font-semibold text-slate-900">Rizki Starter</span>
-              <span className="block text-xs text-slate-500">Go API + Next.js console</span>
-            </span>
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-slate-50/90 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6">
+          <Link href="/dashboard" className="font-semibold tracking-tight text-slate-900">
+            Rizki Starter
           </Link>
           <nav className="ml-auto flex items-center gap-2">
             <Link
@@ -50,8 +44,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
             </Link>
             {isLoading ? null : user ? (
               <>
-                <span className="hidden items-center gap-2 rounded-full bg-slate-100 px-3 py-1.5 text-sm text-slate-700 sm:inline-flex">
-                  <UserRound className="h-4 w-4 text-slate-500" />
+                <span className="hidden items-center gap-1.5 px-2 text-sm text-slate-600 sm:inline-flex">
+                  <UserRound className="h-4 w-4 text-slate-400" />
                   {user.username}
                 </span>
                 <button className="btn-secondary" onClick={handleLogout} disabled={loggingOut}>
@@ -75,7 +69,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12 sm:px-6">{children}</main>
       <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
         Built by{' '}
         <Link href="/profile" className="link">
