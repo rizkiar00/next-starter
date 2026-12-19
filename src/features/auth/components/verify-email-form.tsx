@@ -1,24 +1,31 @@
+'use client'
+
 import { zodResolver } from '@hookform/resolvers/zod'
 import { MailCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { z } from 'zod'
-import { Field, InlineError, Input } from '../components/ui/form'
-import { resendVerification, verifyEmail } from '../features/auth/api'
-import { AuthShell } from '../features/auth/components/auth-shell'
-import { getApiErrorMessage } from '../lib/api'
-import { useToast } from '../components/ui/toast'
+import { Field, InlineError, Input } from '../../../components/ui/form'
+import { resendVerification, verifyEmail } from '../api'
+import { AuthShell } from './auth-shell'
+import { getApiErrorMessage } from '../../../lib/api'
+import { useToast } from '../../../components/ui/toast'
 
 const schema = z.object({
   email: z.string().email('Enter a valid email.'),
   code: z.string().regex(/^\d{6}$/, 'Code must contain exactly 6 digits.'),
 })
 type Values = z.infer<typeof schema>
-export function VerifyEmailPage() {
-  const [params] = useSearchParams()
-  const navigate = useNavigate()
-  const location = useLocation()
+export function VerifyEmailForm({
+  email = '',
+  registered = false,
+}: {
+  email?: string
+  registered?: boolean
+}) {
+  const router = useRouter()
   const { showToast } = useToast()
   const [error, setError] = useState('')
   const [cooldown, setCooldown] = useState(0)
@@ -30,7 +37,7 @@ export function VerifyEmailPage() {
     formState: { errors, isSubmitting },
   } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { email: params.get('email') || '', code: '' },
+    defaultValues: { email, code: '' },
   })
   useEffect(() => {
     if (!cooldown) return
@@ -42,7 +49,7 @@ export function VerifyEmailPage() {
     try {
       const response = await verifyEmail(values)
       showToast(response.message || 'Email verified. You can now sign in.')
-      navigate('/login', { replace: true })
+      router.replace('/login')
     } catch (err) {
       setError(getApiErrorMessage(err, 'Verification failed.'))
     }
@@ -67,7 +74,7 @@ export function VerifyEmailPage() {
   }
   return (
     <AuthShell title="Verify your email" description="Enter the six-digit code sent to your inbox.">
-      {(location.state as { registered?: boolean } | null)?.registered ? (
+      {registered ? (
         <div className="mb-5 flex gap-3 rounded-xl border border-cyan-200 bg-cyan-50 p-3 text-sm text-cyan-800">
           <MailCheck className="h-5 w-5 shrink-0" />
           Account created. Check your email for the verification code.
@@ -92,7 +99,7 @@ export function VerifyEmailPage() {
         </button>
       </form>
       <div className="mt-5 flex items-center justify-between text-sm">
-        <Link className="link" to="/login">
+        <Link className="link" href="/login">
           Back to sign in
         </Link>
         <button

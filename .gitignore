@@ -1,9 +1,10 @@
 node_modules/
-dist/
-.vite/
 .env
 .env.local
 .env.*.local
 *.tsbuildinfo
 .DS_Store
 coverage/
+.next/
+next-env.d.ts
+out/

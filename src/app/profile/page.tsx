@@ -12,12 +12,23 @@ import {
   MapPin,
   type LucideIcon,
 } from 'lucide-react'
+import type { Metadata } from 'next'
+import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { BACKEND_REPO, FRONTEND_REPO, SWAGGER_URL } from '../../lib/site'
 
-const SWAGGER_URL = 'https://be.rizkistarter.com/swagger'
-const BACKEND_REPO = 'https://github.com/rizkiar00/go-starter'
-const FRONTEND_REPO = 'https://github.com/rizkiar00/next-starter'
+const summary =
+  'Backend engineer with 5 years in banking systems and 2+ years of production Golang, rebuilding legacy and low-code systems in Golang.'
+
+export const metadata: Metadata = {
+  title: 'Rizki Achmad Riyanto, backend engineer',
+  description: summary,
+  openGraph: {
+    type: 'profile',
+    title: 'Rizki Achmad Riyanto, backend engineer (Golang)',
+    description: summary,
+  },
+}
 
 const skillGroups = [
   { label: 'Languages', items: ['Golang', 'Java', 'SQL', 'JavaScript'] },
@@ -78,14 +89,14 @@ const experience = [
   },
 ]
 
-export function ProfilePage() {
+export default function ProfilePage() {
   return (
     <main className="min-h-screen bg-slate-50">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link
             className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900"
-            to="/dashboard"
+            href="/dashboard"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to the dashboard
@@ -202,7 +213,7 @@ export function ProfilePage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100"
-                to="/dashboard#demo"
+                href="/dashboard#demo"
               >
                 Try the live demo
                 <ArrowUpRight className="h-4 w-4" />

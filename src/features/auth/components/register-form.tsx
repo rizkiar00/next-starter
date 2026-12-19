@@ -1,12 +1,15 @@
+'use client'
+
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
-import { Link, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
-import { Field, InlineError, Input } from '../components/ui/form'
-import { registerUser } from '../features/auth/api'
-import { AuthShell } from '../features/auth/components/auth-shell'
-import { getApiErrorMessage } from '../lib/api'
+import { Field, InlineError, Input } from '../../../components/ui/form'
+import { registerUser } from '../api'
+import { AuthShell } from './auth-shell'
+import { getApiErrorMessage } from '../../../lib/api'
 
 const schema = z.object({
   full_name: z.string().trim().min(1, 'Full name is required.'),
@@ -15,8 +18,8 @@ const schema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters.'),
 })
 type Values = z.infer<typeof schema>
-export function RegisterPage() {
-  const navigate = useNavigate()
+export function RegisterForm() {
+  const router = useRouter()
   const [error, setError] = useState('')
   const {
     register,
@@ -27,10 +30,7 @@ export function RegisterPage() {
     setError('')
     try {
       await registerUser(values)
-      navigate(`/verify-email?email=${encodeURIComponent(values.email)}`, {
-        replace: true,
-        state: { registered: true },
-      })
+      router.replace(`/verify-email?email=${encodeURIComponent(values.email)}&registered=1`)
     } catch (err) {
       setError(getApiErrorMessage(err, 'Registration failed.'))
     }
@@ -65,7 +65,7 @@ export function RegisterPage() {
       </form>
       <p className="mt-6 text-center text-sm text-slate-600">
         Already registered?{' '}
-        <Link className="link" to="/login">
+        <Link className="link" href="/login">
           Sign in
         </Link>
       </p>

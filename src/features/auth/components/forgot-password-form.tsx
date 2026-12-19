@@ -1,18 +1,21 @@
+'use client'
+
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
-import { Link, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
-import { Field, InlineError, Input } from '../components/ui/form'
-import { forgotPassword } from '../features/auth/api'
-import { AuthShell } from '../features/auth/components/auth-shell'
-import { getApiErrorMessage } from '../lib/api'
+import { Field, InlineError, Input } from '../../../components/ui/form'
+import { forgotPassword } from '../api'
+import { AuthShell } from './auth-shell'
+import { getApiErrorMessage } from '../../../lib/api'
 
 const schema = z.object({ email: z.string().email('Enter a valid email.') })
 type Values = z.infer<typeof schema>
-export function ForgotPasswordPage() {
+export function ForgotPasswordForm() {
   const [error, setError] = useState('')
-  const navigate = useNavigate()
+  const router = useRouter()
   const {
     register,
     handleSubmit,
@@ -22,7 +25,7 @@ export function ForgotPasswordPage() {
     setError('')
     try {
       await forgotPassword(email)
-      navigate(`/reset-password?email=${encodeURIComponent(email)}`, { state: { requested: true } })
+      router.push(`/reset-password?email=${encodeURIComponent(email)}&requested=1`)
     } catch (err) {
       setError(getApiErrorMessage(err, 'Could not request a password reset.'))
     }
@@ -42,7 +45,7 @@ export function ForgotPasswordPage() {
         </button>
       </form>
       <p className="mt-6 text-center text-sm">
-        <Link className="link" to="/login">
+        <Link className="link" href="/login">
           Back to sign in
         </Link>
       </p>

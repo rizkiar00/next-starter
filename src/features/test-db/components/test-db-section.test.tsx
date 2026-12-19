@@ -1,7 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import axios from 'axios'
-import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ToastProvider } from '../../../components/ui/toast'
 import { queryClient } from '../../../lib/query-client'
@@ -54,9 +53,7 @@ function renderSection(user: AuthUser | null) {
   return render(
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
-        <MemoryRouter>
-          <TestDBSection user={user} />
-        </MemoryRouter>
+        <TestDBSection user={user} />
       </ToastProvider>
     </QueryClientProvider>,
   )

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { api, getApiErrorMessage } from './api'
 
 describe('API client', () => {
-  it('uses the same-origin Nginx proxy prefix', () => {
+  it('calls the same-origin /api proxy', () => {
     expect(api.defaults.baseURL).toBe('/api')
   })
 })

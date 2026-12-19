@@ -8,13 +8,15 @@ import {
   Timer,
   type LucideIcon,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { useCurrentUser } from '../features/auth/hooks'
-import { TestDBSection } from '../features/test-db/components/test-db-section'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Greeting } from '../../features/auth/components/greeting'
+import { TestDBDemo } from '../../features/test-db/components/test-db-demo'
+import { BACKEND_REPO, FRONTEND_REPO, SWAGGER_URL } from '../../lib/site'
 
-const SWAGGER_URL = 'https://be.rizkistarter.com/swagger'
-const BACKEND_REPO = 'https://github.com/rizkiar00/go-starter'
-const FRONTEND_REPO = 'https://github.com/rizkiar00/next-starter'
+export const metadata: Metadata = {
+  title: { absolute: 'Rizki Starter: a production-style Go API with a Next.js console' },
+}
 
 const features: { icon: LucideIcon; title: string; body: string }[] = [
   {
@@ -41,20 +43,19 @@ const features: { icon: LucideIcon; title: string; body: string }[] = [
 
 const stack = [
   { label: 'Backend', items: ['Go', 'Echo', 'GORM', 'PostgreSQL (Neon)', 'JWT', 'OpenAPI'] },
-  { label: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'TanStack Query'] },
-  { label: 'Infrastructure', items: ['Docker', 'Nginx', 'Google Cloud Run'] },
+  { label: 'Frontend', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'TanStack Query'] },
+  { label: 'Infrastructure', items: ['Docker', 'Google Cloud Run'] },
 ]
 
-export function DashboardPage() {
-  const { data: user } = useCurrentUser()
-  const firstName = user?.full_name?.split(' ')[0] || user?.username
-
+export default function DashboardPage() {
   return (
     <div className="space-y-14">
       <section className="pt-4">
-        <p className="eyebrow">{firstName ? `Welcome back, ${firstName}` : 'Full-stack starter project'}</p>
+        <p className="eyebrow">
+          <Greeting fallback="Full-stack starter project" />
+        </p>
         <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-          A production-style Go API with a React console on top.
+          A production-style Go API with a Next.js console on top.
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
           Rizki Starter is a starter kit for building backend services the way they are built at work: clean
@@ -63,7 +64,7 @@ export function DashboardPage() {
         </p>
         <p className="mt-4 text-sm text-slate-500">
           Built by{' '}
-          <Link to="/profile" className="link font-medium">
+          <Link href="/profile" className="link font-medium">
             Rizki Achmad Riyanto
           </Link>
           , backend engineer (Go).
@@ -124,7 +125,7 @@ export function DashboardPage() {
         </div>
       </section>
 
-      <TestDBSection user={user ?? null} />
+      <TestDBDemo />
     </div>
   )
 }

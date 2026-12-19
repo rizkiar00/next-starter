@@ -1,3 +1,5 @@
+'use client'
+
 import {
   ChevronLeft,
   ChevronRight,
@@ -10,8 +12,8 @@ import {
   UserPlus,
   X,
 } from 'lucide-react'
+import Link from 'next/link'
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { Field, Textarea } from '../../../components/ui/form'
 import { useToast } from '../../../components/ui/toast'
 import { getApiErrorCode, getApiErrorMessage, getApiStatus } from '../../../lib/api'
@@ -284,11 +286,11 @@ function AccessNotice({ user }: { user: AuthUser | null }) {
 function SignInLinks({ className = '' }: { className?: string }) {
   return (
     <div className={`flex flex-wrap gap-2 ${className}`}>
-      <Link to="/login" state={{ from: '/dashboard' }} className="btn-primary">
+      <Link href="/login?next=/dashboard" className="btn-primary">
         <LogIn className="h-4 w-4" />
         Sign in
       </Link>
-      <Link to="/register" className="btn-secondary">
+      <Link href="/register" className="btn-secondary">
         <UserPlus className="h-4 w-4" />
         Create account
       </Link>

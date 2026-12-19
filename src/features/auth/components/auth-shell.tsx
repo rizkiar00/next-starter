@@ -1,6 +1,6 @@
 import { ArrowLeft, ShieldCheck } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 
 export function AuthShell({
   title,
@@ -21,7 +21,7 @@ export function AuthShell({
           </span>
           <div>
             <p className="font-semibold text-slate-900">Rizki Starter</p>
-            <p className="text-xs text-slate-500">Go API + React console</p>
+            <p className="text-xs text-slate-500">Go API + Next.js console</p>
           </div>
         </div>
         <section className="panel p-6 sm:p-8">
@@ -29,7 +29,7 @@ export function AuthShell({
           <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
           <div className="mt-7">{children}</div>
         </section>
-        <Link to="/dashboard" className="link mt-6 flex items-center justify-center gap-2 text-sm">
+        <Link href="/dashboard" className="link mt-6 flex items-center justify-center gap-2 text-sm">
           <ArrowLeft className="h-4 w-4" />
           Back to the dashboard
         </Link>

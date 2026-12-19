@@ -1,14 +1,18 @@
+'use client'
+
 import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowRight, ExternalLink, Github, UserRound } from 'lucide-react'
 import { useState } from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
-import { AuthShell } from '../features/auth/components/auth-shell'
-import { login } from '../features/auth/api'
-import { Field, InlineError, Input } from '../components/ui/form'
-import { getApiErrorMessage } from '../lib/api'
-import { queryClient } from '../lib/query-client'
+import { Field, InlineError, Input } from '../../../components/ui/form'
+import { getApiErrorMessage } from '../../../lib/api'
+import { queryClient } from '../../../lib/query-client'
+import { login } from '../api'
+import { safeNextPath } from '../redirect'
+import { AuthShell } from './auth-shell'
 
 const schema = z.object({
   username: z.string().trim().min(1, 'Username is required.'),
@@ -16,10 +20,9 @@ const schema = z.object({
 })
 type Values = z.infer<typeof schema>
 
-export function LoginPage() {
+export function LoginForm({ next }: { next?: string }) {
   const [error, setError] = useState('')
-  const navigate = useNavigate()
-  const location = useLocation()
+  const router = useRouter()
   const {
     register,
     handleSubmit,
@@ -31,8 +34,7 @@ export function LoginPage() {
       // The backend sets the HttpOnly session cookie; the token in the body is for API clients.
       await login(values)
       queryClient.clear()
-      const from = (location.state as { from?: string } | null)?.from
-      navigate(from?.startsWith('/') ? from : '/dashboard', { replace: true })
+      router.replace(safeNextPath(next))
     } catch (err) {
       setError(getApiErrorMessage(err, 'Unable to sign in.'))
     }
@@ -59,7 +61,7 @@ export function LoginPage() {
         </a>
         <Link
           className="ml-5 mt-3 inline-flex items-center gap-2 text-sm font-medium text-cyan-700 transition hover:text-cyan-600"
-          to="/profile"
+          href="/profile"
         >
           <UserRound className="h-4 w-4" />
           Developer profile
@@ -85,10 +87,10 @@ export function LoginPage() {
         </button>
       </form>
       <div className="mt-6 flex justify-between text-sm">
-        <Link className="link" to="/register">
+        <Link className="link" href="/register">
           Create account
         </Link>
-        <Link className="link" to="/forgot-password">
+        <Link className="link" href="/forgot-password">
           Forgot password?
         </Link>
       </div>

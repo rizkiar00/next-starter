@@ -1,6 +1,8 @@
+'use client'
+
 import { LogIn, LogOut, ShieldCheck, UserPlus, UserRound } from 'lucide-react'
-import { useState } from 'react'
-import { Link, Outlet } from 'react-router-dom'
+import Link from 'next/link'
+import { useState, type ReactNode } from 'react'
 import { logout } from '../../features/auth/api'
 import { authKeys, useCurrentUser } from '../../features/auth/hooks'
 import { queryClient } from '../../lib/query-client'
@@ -8,7 +10,7 @@ import { useToast } from '../ui/toast'
 
 // Public shell: guests and signed-in users see the same pages. Sign-in and
 // registration live on their own pages.
-export function AppLayout() {
+export function AppLayout({ children }: { children: ReactNode }) {
   const { data: user, isLoading } = useCurrentUser()
   const [loggingOut, setLoggingOut] = useState(false)
   const { showToast } = useToast()
@@ -30,18 +32,18 @@ export function AppLayout() {
     <div className="min-h-screen">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
-          <Link to="/dashboard" className="flex items-center gap-3">
+          <Link href="/dashboard" className="flex items-center gap-3">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-cyan-600 text-white">
               <ShieldCheck className="h-5 w-5" />
             </span>
             <span className="hidden sm:block">
               <span className="block font-semibold text-slate-900">Rizki Starter</span>
-              <span className="block text-xs text-slate-500">Go API + React console</span>
+              <span className="block text-xs text-slate-500">Go API + Next.js console</span>
             </span>
           </Link>
           <nav className="ml-auto flex items-center gap-2">
             <Link
-              to="/profile"
+              href="/profile"
               className="hidden px-2 text-sm font-medium text-slate-600 hover:text-slate-900 md:block"
             >
               Developer
@@ -59,11 +61,11 @@ export function AppLayout() {
               </>
             ) : (
               <>
-                <Link to="/login" state={{ from: '/dashboard' }} className="btn-secondary">
+                <Link href="/login?next=/dashboard" className="btn-secondary">
                   <LogIn className="h-4 w-4" />
                   Sign in
                 </Link>
-                <Link to="/register" className="btn-primary">
+                <Link href="/register" className="btn-primary">
                   <UserPlus className="h-4 w-4" />
                   <span className="hidden sm:inline">Create account</span>
                   <span className="sm:hidden">Sign up</span>
@@ -73,12 +75,10 @@ export function AppLayout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <Outlet />
-      </main>
+      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">{children}</main>
       <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
         Built by{' '}
-        <Link to="/profile" className="link">
+        <Link href="/profile" className="link">
           Rizki Achmad Riyanto
         </Link>
       </footer>
